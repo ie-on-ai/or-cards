@@ -274,5 +274,5 @@ if failed:
 # ## 도구와 버전
 # - numpy 2.5.4, scipy 1.18.1 (Python 3.12.12). 이 예제는 OR 솔버를 쓰지 않습니다. 정규분포 계산(`scipy.stats`)과 수치 적분(`scipy.integrate`)만 씁니다.
 # - `requirements.txt`에는 simpy 4.1.2도 적혀 있으나 이 예제는 호출하지 않습니다.
-# - 라이선스: numpy와 scipy는 BSD 계열로 알려져 있습니다(일반 지식이며 검증 노트에서 확인하지 않았습니다).
+# - 라이선스: numpy와 scipy는 BSD 계열로 알려져 있습니다(일반 지식이며 검증 때 확인하지 않았습니다).
 # - 검증 중 발견한 API 변경은 없습니다.

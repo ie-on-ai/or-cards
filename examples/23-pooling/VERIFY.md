@@ -4,7 +4,7 @@ Data: the Haverly instance as published in MINLPLib (minlplib.org/haverly.html, 
 ## 1. Published numbers: PASS
 - MINLPLib page (opened by me on 2026-11-14): primal bound -400; dual bounds ANTIGONE -600, BARON -400.0000004, COUENNE -400, GUROBI -400, LINDO -400, SCIP -400.0000019; 12 variables, 3 nonlinear variables, type QCP.
 - SCIP on my own transcription of the model (coded from the data in the page's equations e1 to e9): objective -400.0000, dual bound -400.0000, gap 0.
-- SCIP on the file downloaded at run time from https://minlplib.org/lp/haverly.lp: objective -400.0000. The downloaded file is byte-identical to the copy saved by the source check (`advanced/code-cards-01-04/card2_haverly.lp`, compared with `cmp` on 2026-11-14).
+- SCIP on the file downloaded at run time from https://minlplib.org/lp/haverly.lp: objective -400.0000. The downloaded file is byte-identical to the copy saved by the source check (compared with `cmp` on 2026-11-14; that copy is not in this repository).
 - Not a match, and why: the published ANTIGONE dual bound is -600; my own McCormick LP relaxation gives -500. Both are valid lower bounds on a minimisation (each is at or below the optimum -400) and they differ because they are different relaxations. They are not expected to agree.
 
 ## 2. Hand calculation: PASS

@@ -64,7 +64,7 @@
 # - OR-Tools는 위 이진 변수 대신 정류장마다 "다음 정류장" 변수(`NextVar`)를 둡니다. 같은 문제를 다르게 적은 것이며, 아래 코드의 `RoutingIndexManager`(차량 2대, depot 0), 호 비용 `d`, 누적량 차원 `"load"`(상한 $Q$)가 각각 목적식, 방문 제약과 흐름 제약, 용량 제약에 해당합니다.
 # - 수식 블록은 모델을 설명하는 것이고, OR-Tools는 이 식을 풀지 않고 경로 탐색 휴리스틱으로 해를 찾습니다. 그래서 아래 검증에서 정확한 방법과 대조합니다.
 #
-# 도구: OR-Tools routing 9.15.6755, Python 3.12.12. 라이선스는 Apache-2.0입니다(notes-solvers 기준). 첫 해(first solution) 전략과 개선(local search) 전략을 두 조합으로 시험했습니다. PATH_CHEAPEST_ARC + GUIDED_LOCAL_SEARCH, SAVINGS + TABU_SEARCH. 각각 5초 시간 제한입니다(OR-Tools routing에는 메모리 한도 옵션이 없습니다). 시간 안에 해를 찾지 못하면 `ERROR`를 찍고 비정상 종료합니다. OR-Tools routing은 휴리스틱입니다. 최적이라는 증명을 주지 않습니다. 공식 문서도 최적이 아닌 해를 반환할 수 있다고 적고 있습니다(https://developers.google.com/optimization/routing, 2026-11-14 확인).
+# 도구: OR-Tools routing 9.15.6755, Python 3.12.12. 라이선스는 Apache-2.0입니다(작성 때의 solver 조사 기준). 첫 해(first solution) 전략과 개선(local search) 전략을 두 조합으로 시험했습니다. PATH_CHEAPEST_ARC + GUIDED_LOCAL_SEARCH, SAVINGS + TABU_SEARCH. 각각 5초 시간 제한입니다(OR-Tools routing에는 메모리 한도 옵션이 없습니다). 시간 안에 해를 찾지 못하면 `ERROR`를 찍고 비정상 종료합니다. OR-Tools routing은 휴리스틱입니다. 최적이라는 증명을 주지 않습니다. 공식 문서도 최적이 아닌 해를 반환할 수 있다고 적고 있습니다(https://developers.google.com/optimization/routing, 2026-11-14 확인).
 
 # %%
 import itertools, random, sys

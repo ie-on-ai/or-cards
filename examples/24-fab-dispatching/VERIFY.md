@@ -116,9 +116,11 @@ agrees exactly; the moves total 2415.0 min (part_4) and 4012.5 min (part_3).
 
 ## Check 3: the SMT2020 reference run (published in the zip, read by `model.py` from `perf.rep` and `part.rep`)
 
-The zip holds the SMT2020 authors' AutoSched AP model and its report files. The independent check
-confirmed only that the zip downloads (HTTP 200, 110,359,829 bytes); the documents and reports inside were read for
-this example and are not yet confirmed by a second reader. Their dispatching, from the AutoSched AP
+The zip holds the SMT2020 authors' AutoSched AP model and its report files. The first independent check
+confirmed only that the zip downloads (HTTP 200, 110,359,829 bytes). A second reader (2026-11-30) downloaded it again
+(same size, Last-Modified and SHA-256) and checked the documents and reports against this note: every quotation
+and every report figure below matches; only the initial-WIP lot count was corrected (2256 lots in the original
+`WIP.txt`). The hand sums 575.7 h and 337.6 h were not re-derived. Their dispatching, from the AutoSched AP
 documentation in the same zip: "The First-Come First-Served (FCFS) dispatching rule is applied in dataset 1
 representing a fab owned by a semiconductor company that produces to stock." (section 3.10, PDF p. 13), with "hot lots
 before regular lots (rank_HP)" and then "the least setup time (rank_RSETUP) and finally the FIFO (rank_FIFO)
@@ -155,7 +157,7 @@ closest. The comparison is not like for like: one 3-year run after a 1-year warm
 - a breakdown or maintenance only delays events already scheduled on that tool (`instance.py`, `handle_breakdown`), and a
   tool's events are cleared when it becomes free, so a tool that is idle when it breaks down stays available;
 - no tool reservation for super hot lots (AutoSched documentation section 3.12) was found in the source;
-- the loader skips initial lots on the last two steps of their route (11 of the 2255 in `WIP.txt`).
+- the loader skips initial lots on the last two steps of their route (11 of the 2255 lots left after `Init_Lot_3_1` is dropped, as in the simulator's copy; the original `WIP.txt` holds 2256: part_3 1433, part_4 823).
 
 A second published comparison, different simulator and not the same set-up: Stoeckermann et al. (arXiv 2505.11135v1,
 Table 5, PDF p. 15) report for "the SMT2020 model" (variant not named) on the commercial D-SIMCON simulator, normalised

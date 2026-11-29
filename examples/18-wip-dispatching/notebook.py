@@ -63,7 +63,7 @@
 # - 마지막 줄의 $\bar x$와 $s$는 20회 반복의 평균과 표준편차, $t_{0.975,\,R-1}$는 자유도 $R-1$인 t분포의 97.5% 분위수입니다.
 # - 아래 코드의 `LAM`, `mu`, `HORIZON`, `WARM`, `REPS`가 $\lambda$, $\mu$, $T$, $T_0$, $R$이고, `simulate()`가 앞의 세 줄과 측정값 두 줄을, `sjf_theory()`가 SJF 식을 구현합니다.
 #
-# 도구: SimPy 4.1.2, Python 3.12.12, numpy 2.5.4, scipy 1.18.1. 라이선스는 MIT입니다(notes-solvers 기준). 규칙 비교는 SimPy의 PriorityResource로 구현했습니다. FIFO는 우선순위를 모두 같게 두고, SJF는 작업 크기를 우선순위로 둡니다.
+# 도구: SimPy 4.1.2, Python 3.12.12, numpy 2.5.4, scipy 1.18.1. 라이선스는 MIT입니다(작성 때의 solver 조사 기준). 규칙 비교는 SimPy의 PriorityResource로 구현했습니다. FIFO는 우선순위를 모두 같게 두고, SJF는 작업 크기를 우선순위로 둡니다.
 
 # %%
 import math, random, statistics as st, sys
