@@ -1,0 +1,23 @@
+target throughput 0.9; machine means 0.9, 1.0   (30 replications x 5000 time units, warm-up 500)
+B=1: simulated 0.7869 +- 0.0038   exact 0.7880
+B=2: simulated 0.8372 +- 0.0041   exact 0.8398
+B=3: simulated 0.8743 +- 0.0035   exact 0.8740
+B=4: simulated 0.8977 +- 0.0041   exact 0.8981
+B=5: simulated 0.9176 +- 0.0045   exact 0.9160
+B=6: simulated 0.9276 +- 0.0045   exact 0.9297
+B=7: simulated 0.9443 +- 0.0043   exact 0.9405
+B=8: simulated 0.9502 +- 0.0040   exact 0.9492
+chosen B (smallest estimate >= target): 5
+verify B=4: 0.8982 +- 0.0012  -> does NOT clearly reach 0.9  (exact 0.8981)
+verify B=5: 0.9163 +- 0.0010  -> reaches 0.9  (exact 0.9160)
+
+== 검증 ==
+PASS exact throughput by the closed form = global balance equations, B = 1 to 8 (tol 1e-12)
+PASS exact throughput never decreases when B grows, B = 1 to 8 (exact)
+PASS simulated throughput inside its 95 % interval around the exact value, B = 1 to 8
+PASS chosen B = smallest B whose exact throughput reaches the target (exact)
+PASS long run: lower end of the interval for the chosen B reaches the target
+PASS long run: the B below the chosen one does not clearly reach the target
+PASS long run: exact value inside the interval for both B
+PASS job counts: puts - gets = jobs left in the buffer, between 0 and B; completions <= gets, B = 1 to 8 (exact)
+PASS simulation reproducible: same seed gives the same throughput (exact)

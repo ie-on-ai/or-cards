@@ -1,0 +1,4 @@
+(a) NetworkX SCCs (0.07 ms): [[0], [1, 2], [3, 4, 5], [6]]
+(b) rustworkx SCCs: [[0], [1, 2], [3, 4, 5], [6]]
+(c) hand Kosaraju SCCs: [[0], [1, 2], [3, 4, 5], [6]]
+    agree (4 SCCs: {0}, {1,2}, {3,4,5}, {6}): True

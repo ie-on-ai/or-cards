@@ -1,0 +1,20 @@
+A closed form: CR=0.6667  Q*=108.615
+A Monte Carlo at Q*: 534.545 +- 0.255   integral: 534.552
+A brute force over integer Q 0..200: exact-best=109  MC-best=109
+B DP expected total cost from x0=0: 144.667
+B period 1: order when stock <= s=2, order up to S=15
+B period 4: order when stock <= s=3, order up to S=13
+B period 6: order when stock <= s=-4, order up to S=5
+B simulated cost: 144.692 +- 0.088
+
+== 검증 ==
+PASS A: demand cdf at Q* = critical ratio (tol 1e-12)
+PASS A: best integer Q by integration is floor or ceiling of Q* (exact)
+PASS A: best integer Q by Monte Carlo = best by integration (exact)
+PASS A: Monte Carlo profit at Q* inside its 95 % interval around the integral
+PASS A: Monte Carlo reproducible, same seed gives the same draws (exact)
+PASS B: demand pmf sums to 1 (tol 1e-12)
+PASS B: policy is (s,S) in every one of the 6 periods (exact)
+PASS B: forward evaluation of the DP policy = DP value at every start level (tol 1e-9)
+PASS B: simulated cost of the DP policy inside its 95 % interval around the DP value
+PASS B: simulation reproducible, same seed gives the same cost (exact)

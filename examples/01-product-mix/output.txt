@@ -1,0 +1,29 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+discopt 0.12.0: status='optimal' (48.7 ms)
+plan A,B,C = [20. 15. 15.]  profit = 2000.0
+shadow prices (profit per extra hour) = [10.  8.  4.]
+  +1 h on group 1: profit gain = 10.0000  (shadow price 10.0000)
+  +1 h on group 2: profit gain = 8.0000  (shadow price 8.0000)
+  +1 h on group 3: profit gain = 4.0000  (shadow price 4.0000)
+dual LP: y = [10.  8.  4.]  dual objective = 2000.0
+hand solve of 3x3 system: [20. 15. 15.]
+PuLP 4.2.0 + HiGHS: Optimal (0.2 ms)
+plan = [20.0, 15.0, 15.0]  profit = 2000.0
+PuLP duals (pi) = [10.0, 8.0, 3.9999999999999996]
+
+== 검증 ==
+PASS plan feasible: hours <= capacity, x >= 0 (tol 1e-09)
+PASS +1 h re-solve gain = shadow price, every group (tol 1e-09)
+PASS dual LP objective = primal objective (tol 1e-09)
+PASS dual LP y = shadow prices, every group (tol 1e-09)
+PASS hand solve of hours @ x = cap = plan, every product (tol 1e-09)
+PASS exported .mps in HiGHS: objective (tol 1e-09)
+PASS exported .mps in HiGHS: x, every product (tol 1e-09)
+PASS exported .mps in HiGHS: row duals, every group (tol 1e-09)
+PASS SciPy linprog: objective (tol 1e-09)
+PASS SciPy linprog: x, every product (tol 1e-09)
+PASS SciPy linprog: shadow prices, every group (tol 1e-09)
+PASS PuLP + HiGHS: objective (tol 1e-09)
+PASS PuLP + HiGHS: x, every product (tol 1e-09)
+PASS PuLP + HiGHS: duals, every group (tol 1e-09)

@@ -1,0 +1,25 @@
+SMT2020 HVLM in PySCFabSim 0dbff6a, 5 seeds per rule, days 80-160; mean +- 95 % half-width
+                                FIFO                CR               SPT  SMT2020 ref
+TH lots/day            51.55 +- 1.34     56.30 +- 0.65     48.77 +- 1.78        57.21
+CT part_3 d            52.85 +- 1.39     53.34 +- 0.49     62.09 +- 3.04        50.94
+CT part_4 d            32.40 +- 0.88     29.90 +- 0.22     34.58 +- 1.18        28.23
+WIP lots             2440.67 +-63.71   2380.72 +-20.33   2757.36 +-95.83      2264.75
+WIP rise d80-160      452.20 +-107.36     72.20 +-52.04    674.00 +-142.67            -
+on time %              38.21 +- 9.95     61.19 +-26.31      9.72 +- 1.10        89.68
+Little FIFO: TH x CT = 51.55 x 42.44 = 2187.8 lots, WIP measured 2440.7 (-10.4 %)
+Little CR  : TH x CT = 56.30 x 41.58 = 2340.7 lots, WIP measured 2380.7 (-1.7 %)
+Little SPT : TH x CT = 48.77 x 47.74 = 2328.7 lots, WIP measured 2757.4 (-15.5 %)
+Little ref : TH x CT = 57.21 x 39.58 = 2264.3 lots, WIP reported 2264.8
+initial-WIP lots finishing in days 80-160 (all runs): 0
+CR - FIFO, TH lots/day     :    +4.75 +-  0.85  differs
+CR - FIFO, CT part_3 d     :    +0.49 +-  1.55  no distinguishable difference
+CR - FIFO, CT part_4 d     :    -2.50 +-  0.95  differs
+CR - FIFO, WIP lots        :   -59.95 +- 71.31  no distinguishable difference
+CR - FIFO, WIP rise d80-160:  -380.00 +- 67.87  differs
+CR - FIFO, on time %       :   +22.98 +- 27.08  no distinguishable difference
+SPT - FIFO, TH lots/day     :    -2.77 +-  1.93  differs
+SPT - FIFO, CT part_3 d     :    +9.24 +-  2.89  differs
+SPT - FIFO, CT part_4 d     :    +2.17 +-  1.46  differs
+SPT - FIFO, WIP lots        :  +316.69 +- 89.46  differs
+SPT - FIFO, WIP rise d80-160:  +221.80 +- 154.02  differs
+SPT - FIFO, on time %       :   -28.49 +- 10.24  differs

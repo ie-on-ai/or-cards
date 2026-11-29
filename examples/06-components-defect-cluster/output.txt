@@ -1,0 +1,5 @@
+(a) NetworkX connected components (0.05 ms): 4 clusters, sizes [6, 1, 1, 1]
+    largest cluster (the scratch) = [0, 1, 7, 8, 14, 15]
+(b) rustworkx cluster sizes = [6, 1, 1, 1]
+(c) hand union-find cluster sizes = [6, 1, 1, 1]
+    agree (4 clusters: one scratch of 6 + 3 singles): True

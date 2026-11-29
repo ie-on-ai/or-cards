@@ -1,0 +1,3 @@
+networkx==3.7
+rustworkx==0.18.1
+numpy==2.5.5

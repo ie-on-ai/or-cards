@@ -1,0 +1,6 @@
+(a) NetworkX max-flow stocker->line (0.35 ms): 12 wafers/hr
+    flow on each link: {(0, 1): 10, (0, 2): 2, (1, 2): 2, (1, 3): 8, (2, 3): 4, (3, 4): 12}
+(b) min-cut value = 12; bottleneck side S=[0, 1, 2, 3], cut links = [(3, 4, 12)]
+(c) hand augmenting paths: 0-1-3-4 (8) + 0-2-3-4 (4) = 12
+    agree (ceiling 12 wafers/hr, bottleneck is the 3->4 link): True
+    note: rustworkx 0.18.1 has no s-t max-flow; NetworkX is the tool here, petgraph ford_fulkerson/dinics in Rust.

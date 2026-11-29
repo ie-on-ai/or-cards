@@ -1,0 +1,85 @@
+Rule (fixed before the run): 'X is better than Y' only if the 95 % bootstrap interval of the median
+paired MASE difference X - Y excludes 0. Generated series only.
+
+(a) baseline: 10-year history, trend, fixed yearly season, noise sd 5 -- 50 series
+    model          median MASE    p10    p90   best on
+    SeasonalNaive        0.963  0.877  1.098      0 %
+    AutoETS              0.184  0.148  0.221     60 %
+    AutoARIMA            0.184  0.149  0.224     40 %
+    AutoETS - AutoARIMA        median  -0.005  95 % interval [ -0.009,   0.001]  -> no distinguishable difference under this condition
+    SeasonalNaive - AutoETS    median   0.787  95 % interval [  0.741,   0.815]  -> AutoETS is better than SeasonalNaive under this condition
+    SeasonalNaive - AutoARIMA  median   0.780  95 % interval [  0.738,   0.821]  -> AutoARIMA is better than SeasonalNaive under this condition
+    baseline beats a model: no
+
+(b) high noise: noise sd 25 -- 50 series
+    model          median MASE    p10    p90   best on
+    SeasonalNaive        0.965  0.764  1.293      4 %
+    AutoETS              0.633  0.516  0.773     70 %
+    AutoARIMA            0.680  0.546  0.846     26 %
+    AutoETS - AutoARIMA        median  -0.032  95 % interval [ -0.042,  -0.011]  -> AutoETS is better than AutoARIMA under this condition
+    SeasonalNaive - AutoETS    median   0.338  95 % interval [  0.258,   0.411]  -> AutoETS is better than SeasonalNaive under this condition
+    SeasonalNaive - AutoARIMA  median   0.276  95 % interval [  0.219,   0.361]  -> AutoARIMA is better than SeasonalNaive under this condition
+    baseline beats a model: no
+
+(c) growing season: season size proportional to the level (multiplicative) -- 50 series
+    model          median MASE    p10    p90   best on
+    SeasonalNaive        0.963  0.877  1.097      0 %
+    AutoETS              0.194  0.157  0.229     88 %
+    AutoARIMA            0.256  0.195  0.340     12 %
+    AutoETS - AutoARIMA        median  -0.068  95 % interval [ -0.085,  -0.045]  -> AutoETS is better than AutoARIMA under this condition
+    SeasonalNaive - AutoETS    median   0.772  95 % interval [  0.733,   0.798]  -> AutoETS is better than SeasonalNaive under this condition
+    SeasonalNaive - AutoARIMA  median   0.692  95 % interval [  0.677,   0.745]  -> AutoARIMA is better than SeasonalNaive under this condition
+    baseline beats a model: no
+
+(d) level shift: level drops by 80 units 6 months before the forecast origin -- 50 series
+    model          median MASE    p10    p90   best on
+    SeasonalNaive        1.559  1.473  1.640      0 %
+    AutoETS              0.410  0.185  0.664     66 %
+    AutoARIMA            0.576  0.315  0.893     34 %
+    AutoETS - AutoARIMA        median  -0.127  95 % interval [ -0.229,  -0.052]  -> AutoETS is better than AutoARIMA under this condition
+    SeasonalNaive - AutoETS    median   1.151  95 % interval [  1.050,   1.218]  -> AutoETS is better than SeasonalNaive under this condition
+    SeasonalNaive - AutoARIMA  median   1.018  95 % interval [  0.920,   1.076]  -> AutoARIMA is better than SeasonalNaive under this condition
+    baseline beats a model: no
+
+(e) short history: last 3 years only -- 50 series
+    model          median MASE    p10    p90   best on
+    SeasonalNaive        0.968  0.863  1.087      0 %
+    AutoETS              0.205  0.162  0.260     74 %
+    AutoARIMA            0.222  0.180  0.303     26 %
+    AutoETS - AutoARIMA        median  -0.016  95 % interval [ -0.035,  -0.007]  -> AutoETS is better than AutoARIMA under this condition
+    SeasonalNaive - AutoETS    median   0.780  95 % interval [  0.732,   0.798]  -> AutoETS is better than SeasonalNaive under this condition
+    SeasonalNaive - AutoARIMA  median   0.736  95 % interval [  0.715,   0.783]  -> AutoARIMA is better than SeasonalNaive under this condition
+    baseline beats a model: no
+
+(f) no season: trend + noise -- 50 series
+    model          median MASE    p10    p90   best on
+    SeasonalNaive        0.963  0.877  1.098      0 %
+    AutoETS              0.180  0.140  0.206     46 %
+    AutoARIMA            0.175  0.134  0.213     54 %
+    AutoETS - AutoARIMA        median   0.000  95 % interval [ -0.005,   0.003]  -> no distinguishable difference under this condition
+    SeasonalNaive - AutoETS    median   0.799  95 % interval [  0.750,   0.833]  -> AutoETS is better than SeasonalNaive under this condition
+    SeasonalNaive - AutoARIMA  median   0.802  95 % interval [  0.755,   0.834]  -> AutoARIMA is better than SeasonalNaive under this condition
+    baseline beats a model: no
+
+Conclusions (generated conditions only):
+  (a) AutoETS vs AutoARIMA: no distinguishable difference under this condition
+  (b) AutoETS vs AutoARIMA: AutoETS is better than AutoARIMA under this condition
+  (c) AutoETS vs AutoARIMA: AutoETS is better than AutoARIMA under this condition
+  (d) AutoETS vs AutoARIMA: AutoETS is better than AutoARIMA under this condition
+  (e) AutoETS vs AutoARIMA: AutoETS is better than AutoARIMA under this condition
+  (f) AutoETS vs AutoARIMA: no distinguishable difference under this condition
+
+== 검증 ==
+PASS generator, series 7: model = recipe typed by hand, every family (tol 1e-12)
+PASS counts: 300 series, 120 history months (36 in family e), 12 held-out months each, 3600 forecasts per model, no gaps (exact)
+PASS forecast() = fit() + predict(), all 3 models, every series and month (tol 1e-9)
+PASS family c: AutoETS chose ETS(M,A,M) for all 50 series, the form that generated them (exact)
+PASS MASE = utilsforecast mase, 3 models x 300 series (tol 1e-12)
+PASS hand MASE for series d-00, 3 models (tol 1e-12)
+PASS SeasonalNaive forecast = last 12 history months, series d-00 (tol 1e-9)
+PASS pure season without noise: SeasonalNaive hold-out MAE = 0 (tol 1e-9)
+PASS pure season + noise sd 5, series 0 to 49: SeasonalNaive MASE median within 0.1 of 1
+PASS bootstrap reproducible: same seed gives the same interval twice (exact)
+PASS bootstrap interval ends = scipy.stats.bootstrap with the same seed 2026, 18 intervals (tol 1e-3)
+PASS verdicts with scipy.stats.bootstrap seed 1 = verdicts here, all 18 (exact)
+PASS replicate, series 50 to 99: all 18 verdicts = verdicts of series 0 to 49 (exact)

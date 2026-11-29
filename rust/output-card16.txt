@@ -1,0 +1,2 @@
+S->D = 5
+negative cycle detected: true

@@ -1,0 +1,4 @@
+(a) NetworkX Dijkstra S->D (0.19 ms): ['S', 'B', 'E', 'D'], 20 s
+(b) rustworkx distance S->D = 20.0 s
+(c) brute force cheapest simple path: ['S', 'B', 'E', 'D'], 20 s
+    agree (fastest route 20 s): True

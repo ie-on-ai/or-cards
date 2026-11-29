@@ -1,0 +1,26 @@
+rho=0.5: FIFO Wq sim 0.503+-0.007 theory 0.500 | L sim 1.005+-0.009 theory 1.000 | Little lam*(Wq+1/mu) = 1.003
+        SJF  Wq sim 0.358+-0.004 theory 0.356 | FIFO-SJF paired diff 0.144+-0.004
+rho=0.8: FIFO Wq sim 3.152+-0.076 theory 3.200 | L sim 3.948+-0.082 theory 4.000 | Little lam*(Wq+1/mu) = 3.952
+        SJF  Wq sim 1.486+-0.021 theory 1.506 | FIFO-SJF paired diff 1.666+-0.056
+rho=0.95: FIFO Wq sim 18.737+-2.202 theory 18.050 | L sim 19.714+-2.244 theory 19.000 | Little lam*(Wq+1/mu) = 19.687
+        SJF  Wq sim 5.085+-0.394 theory 5.001 | FIFO-SJF paired diff 13.652+-1.812
+
+== 검증 ==
+PASS rho=0.5 FIFO Wq closed form inside the 95 % interval
+PASS rho=0.5 FIFO L closed form inside the 95 % interval
+PASS rho=0.5 Little: |L - lam*(Wq + 1/mu)| <= 0.03
+PASS rho=0.5 SJF Wq Phipps/Schrage value inside the 95 % interval
+PASS rho=0.5 seed reproducibility, replication 1 re-run (exact)
+PASS rho=0.5 conservation: arrivals = departures + in system, work <= horizon, same jobs in both rules
+PASS rho=0.8 FIFO Wq closed form inside the 95 % interval
+PASS rho=0.8 FIFO L closed form inside the 95 % interval
+PASS rho=0.8 Little: |L - lam*(Wq + 1/mu)| <= 0.03
+PASS rho=0.8 SJF Wq Phipps/Schrage value inside the 95 % interval
+PASS rho=0.8 seed reproducibility, replication 1 re-run (exact)
+PASS rho=0.8 conservation: arrivals = departures + in system, work <= horizon, same jobs in both rules
+PASS rho=0.95 FIFO Wq closed form inside the 95 % interval
+PASS rho=0.95 FIFO L closed form inside the 95 % interval
+PASS rho=0.95 Little: |L - lam*(Wq + 1/mu)| <= 0.03
+PASS rho=0.95 SJF Wq Phipps/Schrage value inside the 95 % interval
+PASS rho=0.95 seed reproducibility, replication 1 re-run (exact)
+PASS rho=0.95 conservation: arrivals = departures + in system, work <= horizon, same jobs in both rules

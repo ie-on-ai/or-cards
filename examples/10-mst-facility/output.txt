@@ -1,0 +1,5 @@
+(a) NetworkX Kruskal MST (0.20 ms): [(0, 2), (1, 2), (1, 3), (3, 4), (4, 5)], total 11 m
+(b) rustworkx MST total = 11 m, edges = WeightedEdgeList[(1, 2, 1), (1, 3, 2), (3, 4, 2), (0, 2, 3), (4, 5, 3)]
+(c) NetworkX Prim MST total = 11 m
+(d) brute force cheapest spanning tree = 11 m
+    agree (least cable 11 m, 5 links, connected): True

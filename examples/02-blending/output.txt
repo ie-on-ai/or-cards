@@ -1,0 +1,25 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+discopt 0.12.0: status='optimal' (39.4 ms)
+kg A,B,C = [37.5 62.5  0. ]  cost = 387.5
+content = 45.0  impurity = 2.5
+shadow price of content spec (cost per extra kg of content) = 0.0
+shadow price of impurity spec = 75.0
+re-solve with impurity limit +0.1 kg (small step, stays in the same basis): cost change = -7.5
+re-solve with content spec +1 kg (not binding): cost change = 0.0
+vertex enumeration: kg = [37.5 62.5 -0. ]  cost = 387.5
+
+== 검증 ==
+PASS plan feasible: total, content, impurity, x >= 0 (tol 1e-09)
+PASS hand solve (impurity binds, C = 0): kg, every material (tol 1e-09)
+PASS hand solve: cost (tol 1e-09)
+PASS vertex enumeration: kg, every material (tol 1e-09)
+PASS vertex enumeration: cost (tol 1e-09)
+PASS re-solve impurity limit +0.1 kg: saving = shadow price x 0.1 (tol 1e-09)
+PASS re-solve content spec +1 kg: cost change = shadow price x 1 (tol 1e-09)
+PASS exported .mps in HiGHS: cost (tol 1e-09)
+PASS exported .mps in HiGHS: kg, every material (tol 1e-09)
+PASS exported .mps in HiGHS: shadow prices, both specs (tol 1e-09)
+PASS SciPy linprog: cost (tol 1e-09)
+PASS SciPy linprog: kg, every material (tol 1e-09)
+PASS SciPy linprog: shadow prices, both specs (tol 1e-09)

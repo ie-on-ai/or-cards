@@ -1,0 +1,5 @@
+(a) NetworkX maximum matching (0.11 ms): 4 jobs placed, [(0, 5), (1, 4), (2, 6), (3, 7)]
+(b) rustworkx matching size = 4, edges = [(0, 5), (1, 4), (2, 6), (3, 7)]
+(c) brute force maximum matching size = 4
+(d) naive first-come greedy places 3 jobs: {0: 4, 2: 5, 3: 6}
+    agree (max 4, greedy only 3): True

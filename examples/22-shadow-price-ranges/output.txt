@@ -1,0 +1,162 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+HiGHS 1.16.0 (highspy), SciPy 1.18.1, NumPy 2.5.4, discopt 0.12.0
+kit bumping-line v1: check_kit.validate found 0 problems
+
+== A. LP data from the kit (hours per lot; every visit of the route counted) ==
+group  tools  hours/day   CUP    SNB    RDL2   visits per lot CUP/SNB/RDL2
+  SPT   2      45.00    1.277  1.277  3.330    1/1/3
+  CTR   2      46.26    1.000  1.000  3.000    1/1/3
+  EXP   2      46.03    0.958  0.958  5.250    1/1/6
+  DEV   2      47.12    0.667  0.667  3.750    1/1/6
+  DSC   1      22.43    0.500  0.500  1.500    1/1/3
+  PLB   1      22.64    1.187  0.987  0.987    1/1/1
+  PLR   1      22.64    0.000  0.000  1.747    0/0/2
+  STR   1      23.03    0.375  0.375  1.125    1/1/3
+  ETC   1      23.03    0.583  0.583  1.583    1/1/3
+  PIC   1      23.13    0.000  0.000  2.750    0/0/3
+  CUR   1      23.26    0.000  0.000  3.750    0/0/3
+  RFL   1      23.54    0.500  0.500  0.500    1/1/1
+  INS   1      23.69    0.750  0.750  0.750    1/1/1
+check: at the kit's 18 lots/day and mix 0.5/0.3/0.2, the rows give the kit's utilisation for all 13 groups (largest difference 0.0); bump plating PLB 86.4 %
+assumed: profit per lot CUP 110, SNB 100, RDL2 200; orders (lots/day) CUP 12, SNB 8, RDL2 7
+
+== B. Wafer line: plan and ranging (HiGHS getRanging) ==
+plan CUP 7.49, SNB 8.0, RDL2 5.94 lots/day (total 21.43); profit 2811.87 per day
+utilisation at the plan: SPT 87.9 %, CTR 72.0 %, EXP 100.0 %, DEV 69.2 %, DSC 74.3 %, PLB 100.0 %, PLR 45.8 %, STR 54.2 %, ETC 80.1 %, PIC 70.6 %, CUR 95.8 %, RFL 45.5 %, INS 67.8 %
+binding groups: EXP, PLB
+  EXP: shadow price 24.37 per extra hour a day; holds for 21.87 .. 47.2 h/day (now 46.03: may fall 24.16, may rise 1.17); profit at the ends 2223.01 and 2840.42
+  PLB: shadow price 73.01 per extra hour a day; holds for 21.19 .. 27.18 h/day (now 22.64: may fall 1.45, may rise 4.54); profit at the ends 2705.96 and 3143.38
+products: profit per lot, range over which the plan stays optimal, order ceiling
+  CUP: in between; profit 110, plan unchanged for 36.51 .. 115.74
+  SNB: at its order ceiling; profit 100, plan unchanged for 95.4 .. inf; one more lot of orders a day is worth 4.6, for a ceiling of 2.37 .. 17.35 lots/day
+  RDL2: in between; profit 200, plan unchanged for 91.46 .. 326.9
+re-entry: RDL2 visits EXP 6 times, 5.25 h per lot against 0.958 for CUP; at the prices, RDL2 pays PLB 72.04 + EXP 127.96 = 200.0 of its 200
+
+== C. Just outside the ranges (re-solve) ==
+stepper EXP raised past its upper end:
+  EXP h/day  profit    CUP    SNB   RDL2   shadow prices of the binding groups
+     46.03   2811.87   7.49    8.0   5.94   EXP 24.37, PLB 73.01
+      47.2   2840.42   7.27    8.0    6.2   PLB 92.7, CUR 28.94
+      47.7   2840.42   7.27    8.0    6.2   PLB 92.7, CUR 28.94
+      49.2   2840.42   7.27    8.0    6.2   PLB 92.7, CUR 28.94
+bump plating PLB raised past its upper end:
+  PLB h/day  profit    CUP    SNB   RDL2   shadow prices of the binding groups
+     22.64   2811.87   7.49    8.0   5.94   EXP 24.37, PLB 73.01
+     27.18   3143.38   12.0    8.0   5.12   EXP 38.1
+     27.68   3143.38   12.0    8.0   5.12   EXP 38.1
+     29.18   3143.38   12.0    8.0   5.12   EXP 38.1
+bump plating PLB lowered past its lower end:
+  PLB h/day  profit    CUP    SNB   RDL2   shadow prices of the binding groups
+     21.19   2705.96   6.05    8.0    6.2   PLB 92.7, CUR 28.94
+     20.69   2659.61   5.63    8.0    6.2   PLB 92.7, CUR 28.94
+
+== D. Panel-line variant (515 x 510 mm panel; units: wafer-equivalent lots) ==
+packages per substrate 5929 / 1473 = 4.025 (Lujan 2024 Table I, 6x6 mm package)
+hours per wafer-equivalent lot CUP/SNB/RDL2: SPT 0.337/0.337/0.887; CTR 0.248/0.248/0.745; EXP 0.864/0.864/4.686; DEV 0.166/0.166/0.932; DSC 0.124/0.124/0.373; PLB 0.36/0.31/0.31; PLR 0.0/0.0/0.494; STR 0.093/0.093/0.279; ETC 0.145/0.145/0.393; PIC 0.0/0.0/0.683; CUR 0.0/0.0/0.932; RFL 0.124/0.124/0.124; INS 0.75/0.75/0.75
+plan CUP 12.0, SNB 8.0, RDL2 6.13 lots/day (total 26.13); profit 3346.66 per day
+utilisation at the plan: SPT 27.1 %, CTR 20.6 %, EXP 100.0 %, DEV 19.2 %, DSC 21.3 %, PLB 38.4 %, PLR 13.4 %, STR 15.5 %, ETC 23.1 %, PIC 18.1 %, CUR 24.6 %, RFL 13.8 %, INS 82.7 %
+binding groups: EXP
+  EXP: shadow price 42.68 per extra hour a day; holds for 17.29 .. 50.09 h/day (now 46.03: may fall 28.74, may rise 4.06); profit at the ends 2120.0 and 3520.0
+products: profit per lot, range over which the plan stays optimal, order ceiling
+  CUP: at its order ceiling; profit 110, plan unchanged for 36.89 .. inf; one more lot of orders a day is worth 73.11, for a ceiling of 7.3 .. 18.69 lots/day
+  SNB: at its order ceiling; profit 100, plan unchanged for 36.89 .. inf; one more lot of orders a day is worth 63.11, for a ceiling of 3.3 .. 14.69 lots/day
+  RDL2: in between; profit 200, plan unchanged for 0.0 .. 542.16
+stepper EXP raised past its upper end:
+  EXP h/day  profit    CUP    SNB   RDL2   shadow prices of the binding groups
+     46.03   3346.66   12.0    8.0   6.13   EXP 42.68
+     50.09    3520.0   12.0    8.0    7.0   none (all orders met)
+     50.59    3520.0   12.0    8.0    7.0   none (all orders met)
+wafer line against panel line, same tools and orders:
+  EXP: wafer price 24.37, range 21.87 .. 47.2 h/day; panel price 42.68, range 17.29 .. 50.09 h/day
+  PLB: wafer price 73.01, range 21.19 .. 27.18 h/day; panel not binding (price 0), uses 8.7 of 22.64 h/day
+  output 21.43 against 26.13 wafer-equivalent lots/day
+sensitivity, exposure 10 % shorter per package on the panel (assumed): plan CUP 12.0, SNB 8.0, RDL2 7.0; profit 3520.0; binding groups: none (all orders met); EXP uses 45.28 of 46.03 h/day
+
+== E. Independent checks (SciPy linprog and NumPy; no HiGHS ranging) ==
+wafer: dual LP objective 2811.87 (primal 2811.87); largest difference in the 13 shadow prices 0.0; order values w = [0.  4.6 0. ]
+  basis algebra EXP: 21.87 .. 47.2 (HiGHS 21.87 .. 47.2); lower end: CUP reaches its order ceiling; upper end: CUR becomes binding
+  basis algebra PLB: 21.19 .. 27.18 (HiGHS 21.19 .. 27.18); lower end: CUR becomes binding; upper end: CUP reaches its order ceiling
+  re-solve EXP lower end 21.87 +/- 0.01 h: slope inside 24.37, outside 38.1
+  re-solve EXP upper end 47.2 +/- 0.01 h: slope inside 24.37, outside 0.0
+  re-solve PLB lower end 21.19 +/- 0.01 h: slope inside 73.01, outside 92.7
+  re-solve PLB upper end 27.18 +/- 0.01 h: slope inside 73.01, outside 0.0
+  re-solve CUP profit lower end 36.51 +/- 0.01: plan unchanged inside = True, outside = False
+  re-solve CUP profit upper end 115.74 +/- 0.01: plan unchanged inside = True, outside = False
+  re-solve SNB profit lower end 95.4 +/- 0.01: plan unchanged inside = True, outside = False
+  re-solve RDL2 profit lower end 91.46 +/- 0.01: plan unchanged inside = True, outside = False
+  re-solve RDL2 profit upper end 326.9 +/- 0.01: plan unchanged inside = True, outside = False
+  re-solve SNB order ceiling lower end 2.37 +/- 0.01 lot: slope inside 4.6 (= order value 4.6), outside 63.49
+  re-solve SNB order ceiling upper end 17.35 +/- 0.01 lot: slope inside 4.6 (= order value 4.6), outside 0.0
+panel: dual LP objective 3346.66 (primal 3346.66); largest difference in the 13 shadow prices 0.0; order values w = [73.11 63.11  0.  ]
+  basis algebra EXP: 17.29 .. 50.09 (HiGHS 17.29 .. 50.09); lower end: RDL2 falls to 0; upper end: RDL2 reaches its order ceiling
+  re-solve EXP lower end 17.29 +/- 0.01 h: slope inside 42.68, outside 115.69
+  re-solve EXP upper end 50.09 +/- 0.01 h: slope inside 42.68, outside 0.0
+  re-solve CUP profit lower end 36.89 +/- 0.01: plan unchanged inside = True, outside = False
+  re-solve SNB profit lower end 36.89 +/- 0.01: plan unchanged inside = True, outside = False
+  re-solve RDL2 profit lower end 0.0 +/- 0.01: plan unchanged inside = True, outside = False
+  re-solve RDL2 profit upper end 542.16 +/- 0.01: plan unchanged inside = True, outside = False
+  re-solve CUP order ceiling lower end 7.3 +/- 0.01 lot: slope inside 73.11 (= order value 73.11), outside 110.0
+  re-solve CUP order ceiling upper end 18.69 +/- 0.01 lot: slope inside 73.11 (= order value 73.11), outside 10.0
+  re-solve SNB order ceiling lower end 3.3 +/- 0.01 lot: slope inside 63.11 (= order value 63.11), outside 100.0
+  re-solve SNB order ceiling upper end 14.69 +/- 0.01 lot: slope inside 63.11 (= order value 63.11), outside 0.0
+reduced case (SNB at 8; rows PLB, EXP, CUR; hours per lot as in part A):
+  PLB: 1.1867 CUP + 0.9867 SNB + 0.9867 RDL2 <= 22.6415
+  EXP: 0.9583 CUP + 0.9583 SNB + 5.2500 RDL2 <= 46.0305
+  CUR: 0.0000 CUP + 0.0000 SNB + 3.7500 RDL2 <= 23.2627
+
+== 검증 ==
+PASS coefficient table = kit's own utilisation, all 13 groups (tol 1e-12)
+PASS wafer: dual LP objective = primal objective (relative tol 1e-06)
+PASS wafer: dual LP shadow prices = HiGHS prices, all 13 groups (tol 1e-06)
+PASS wafer: basis algebra EXP: both range ends = HiGHS ranging (tol 1e-06)
+PASS wafer: basis algebra PLB: both range ends = HiGHS ranging (tol 1e-06)
+PASS wafer: re-solve EXP lower end: slope inside = shadow price, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS wafer: re-solve EXP upper end: slope inside = shadow price, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS wafer: re-solve PLB lower end: slope inside = shadow price, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS wafer: re-solve PLB upper end: slope inside = shadow price, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS wafer: re-solve CUP profit lower end: plan unchanged inside, changed outside (plan tol 1e-06)
+PASS wafer: re-solve CUP profit upper end: plan unchanged inside, changed outside (plan tol 1e-06)
+PASS wafer: re-solve SNB profit lower end: plan unchanged inside, changed outside (plan tol 1e-06)
+PASS wafer: re-solve RDL2 profit lower end: plan unchanged inside, changed outside (plan tol 1e-06)
+PASS wafer: re-solve RDL2 profit upper end: plan unchanged inside, changed outside (plan tol 1e-06)
+PASS wafer: re-solve SNB order ceiling lower end: slope inside = order value, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS wafer: re-solve SNB order ceiling upper end: slope inside = order value, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS panel: dual LP objective = primal objective (relative tol 1e-06)
+PASS panel: dual LP shadow prices = HiGHS prices, all 13 groups (tol 1e-06)
+PASS panel: basis algebra EXP: both range ends = HiGHS ranging (tol 1e-06)
+PASS panel: re-solve EXP lower end: slope inside = shadow price, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS panel: re-solve EXP upper end: slope inside = shadow price, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS panel: re-solve CUP profit lower end: plan unchanged inside, changed outside (plan tol 1e-06)
+PASS panel: re-solve SNB profit lower end: plan unchanged inside, changed outside (plan tol 1e-06)
+PASS panel: re-solve RDL2 profit lower end: plan unchanged inside, changed outside (plan tol 1e-06)
+PASS panel: re-solve RDL2 profit upper end: plan unchanged inside, changed outside (plan tol 1e-06)
+PASS panel: re-solve CUP order ceiling lower end: slope inside = order value, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS panel: re-solve CUP order ceiling upper end: slope inside = order value, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS panel: re-solve SNB order ceiling lower end: slope inside = order value, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS panel: re-solve SNB order ceiling upper end: slope inside = order value, outside differs (slope tol 1e-06, outside differs by more than 1e-3)
+PASS wafer: plan feasible (13 rows, 0 <= x <= orders) (tol 1e-07)
+PASS wafer: discopt solve = HiGHS on the exported file: profit (tol 1e-09)
+PASS wafer: discopt solve = HiGHS on the exported file: plan, every product (tol 1e-09)
+PASS wafer: discopt solve = HiGHS on the exported file: shadow prices, all 13 groups (tol 1e-09)
+PASS wafer: direct HiGHS build: profit (tol 1e-09)
+PASS wafer: direct HiGHS build: plan, every product (tol 1e-09)
+PASS wafer: direct HiGHS build: shadow prices, all 13 groups (tol 1e-09)
+PASS wafer: direct HiGHS build: right-hand-side ranges and profit at the ends, binding groups (tol 1e-09)
+PASS wafer: direct HiGHS build: right-hand-side ranges, all 13 groups (tol 1e-09)
+PASS wafer: direct HiGHS build: cost ranges, every product (tol 1e-09)
+PASS wafer: direct HiGHS build: order-ceiling ranges, every product (tol 1e-09)
+PASS panel: plan feasible (13 rows, 0 <= x <= orders) (tol 1e-07)
+PASS panel: discopt solve = HiGHS on the exported file: profit (tol 1e-09)
+PASS panel: discopt solve = HiGHS on the exported file: plan, every product (tol 1e-09)
+PASS panel: discopt solve = HiGHS on the exported file: shadow prices, all 13 groups (tol 1e-09)
+PASS panel: direct HiGHS build: profit (tol 1e-09)
+PASS panel: direct HiGHS build: plan, every product (tol 1e-09)
+PASS panel: direct HiGHS build: shadow prices, all 13 groups (tol 1e-09)
+PASS panel: direct HiGHS build: right-hand-side ranges and profit at the ends, binding groups (tol 1e-09)
+PASS panel: direct HiGHS build: right-hand-side ranges, all 13 groups (tol 1e-09)
+PASS panel: direct HiGHS build: cost ranges, every product (tol 1e-09)
+PASS panel: direct HiGHS build: order-ceiling ranges, every product (tol 1e-09)
+PASS wafer: SciPy linprog: profit, plan (every product), shadow prices (all groups) (tol 1e-06)
+PASS hand derivation, reduced case (exact fractions): CUP and RDL2 lots/day = plan (tol 1e-06)
+PASS hand derivation, reduced case: prices of PLB and EXP per hour = HiGHS prices (tol 1e-06)

@@ -1,0 +1,55 @@
+== 1. SCIP, global solve (spatial branch and bound) ==
+status optimal: objective (cost - revenue) -400.0000, published primal bound -400; profit 400.0000
+plan: A=0.00  B=100.00  C->X=0.00  C->Y=100.00  pool->X=0.00  pool->Y=100.00  q=1.000
+SCIP dual bound on the objective -400.0000, gap 0.00e+00
+check: profit recomputed from the plan = 400.0000
+MINLPLib file haverly.lp, SCIP: status optimal, objective -400.0000
+SCIP restricted to pool contaminant q >= 2.5: profit 100.0000
+plan: A=50.00  B=0.00  C->X=50.00  C->Y=0.00  pool->X=50.00  pool->Y=0.00  q=3.000
+
+== 2. Sequential LP: guess q, solve an LP, update q ==
+start q0=1.0: stops at q=1.000, profit 400.00  [A=0.00  B=100.00  C->X=0.00  C->Y=100.00  pool->X=0.00  pool->Y=100.00]
+start q0=1.5: stops at q=1.500, profit 300.00  [A=50.00  B=150.00  C->X=0.00  C->Y=0.00  pool->X=0.00  pool->Y=200.00]
+start q0=2.0: stops at q=2.000, profit 0.00  [A=0.00  B=0.00  C->X=0.00  C->Y=0.00  pool->X=0.00  pool->Y=0.00]
+start q0=2.5: stops at q=2.500, profit 50.00  [A=75.00  B=25.00  C->X=0.00  C->Y=0.00  pool->X=100.00  pool->Y=0.00]
+start q0=3.0: stops at q=3.000, profit 100.00  [A=50.00  B=0.00  C->X=50.00  C->Y=0.00  pool->X=50.00  pool->Y=0.00]
+all 21 starts q0 = 1.0, 1.1, ..., 3.0, grouped by the profit they stop at:
+  profit  400.00: 1 starts (1.0 ... 1.0)
+  profit  388.89: 1 starts (1.1 ... 1.1)
+  profit  375.00: 1 starts (1.2 ... 1.2)
+  profit  357.14: 1 starts (1.3 ... 1.3)
+  profit  333.33: 1 starts (1.4 ... 1.4)
+  profit  300.00: 1 starts (1.5 ... 1.5)
+  profit  100.00: 1 starts (3.0 ... 3.0)
+  profit   94.44: 1 starts (2.9 ... 2.9)
+  profit   87.50: 1 starts (2.8 ... 2.8)
+  profit   78.57: 1 starts (2.7 ... 2.7)
+  profit   66.67: 1 starts (2.6 ... 2.6)
+  profit   50.00: 1 starts (2.5 ... 2.5)
+  profit    0.00: 9 starts (1.6 ... 2.4)
+
+== 3. Local NLP (SciPy SLSQP) ==
+start 1: all lots 50/50, q=1.5: profit 400.0000 (all constraints met to 1e-9: True)  [A=0.00  B=100.00  C->X=0.00  C->Y=100.00  pool->X=0.00  pool->Y=100.00  q=1.000]
+start 2: A=50, C->X=50, pool->X=50, q=3: profit 100.0000 (all constraints met to 1e-9: True)  [A=50.00  B=0.00  C->X=50.00  C->Y=0.00  pool->X=50.00  pool->Y=0.00  q=3.000]
+start 3: nothing bought, q=2: profit 0.0000 (all constraints met to 1e-9: True)  [A=0.00  B=0.00  C->X=0.00  C->Y=0.00  pool->X=0.00  pool->Y=0.00  q=2.000]
+SLSQP started at the sequential-LP stop for q0=1.5 (profit 300.00): moves on to profit 400.0000
+SLSQP started at the sequential-LP stop for q0=2.5 (profit 50.00): moves on to profit 100.0000
+200 random starts (seed 0), SLSQP stops at: profit 400: 160, profit 100: 27, profit 0: 11, other or not converged: 2
+
+== 4. Brute force: LP for each fixed pool quality q on a grid ==
+2001 values of q from 1 to 3: best profit 400.0000 at q = 1.000
+  q = 1.00: best profit with the pool at that quality  400.00
+  q = 1.25: best profit with the pool at that quality  366.67
+  q = 1.50: best profit with the pool at that quality  300.00
+  q = 1.75: best profit with the pool at that quality    0.00
+  q = 2.00: best profit with the pool at that quality    0.00
+  q = 2.25: best profit with the pool at that quality    0.00
+  q = 2.50: best profit with the pool at that quality   50.00
+  q = 2.75: best profit with the pool at that quality   83.33
+  q = 3.00: best profit with the pool at that quality  100.00
+local peaks of the profit-versus-q curve with positive profit: q=1.000 profit 400.00; q=3.000 profit 100.00
+
+== 5. LP relaxation: replace each bilinear product by its McCormick envelope ==
+LP relaxation bound: objective -500.0000 (true optimum -400.0000); as profit 500.0000 against 400.0000, so the bound overstates profit by 100.0000
+relaxed plan: A=50.00  B=100.00  C->X=50.00  C->Y=100.00  pool->X=50.00  pool->Y=100.00  q=2.000  w_x=150.00 (pool->X*q would be 100.00)  w_y=100.00 (pool->Y*q would be 200.00)
+MINLPLib page, published dual bounds on the objective: ANTIGONE -600; BARON, COUENNE, GUROBI, LINDO, SCIP about -400
