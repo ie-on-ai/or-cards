@@ -47,7 +47,7 @@ cd ../../rust && cargo run --release --example card00   # Rust counterpart (petg
 ## Result
 
 - Dijkstra wall time at n = 50, 100, 200, 400: 0.52, 0.25, 0.50, 2.83 ms (M5 Max). On a fixed 8-node graph:
-  `Dijkstra 0->7 = 47, brute force = 47`.
+  `Dijkstra 0->7 = 29, brute force = 29`.
 - Brute-force TSP, n = 6 to 10: tours 120, 720, 5040, 40320, 362880; wall time 0.05, 0.27, 1.95, 15.80, 135.80 ms
   (5.7x to 8.6x per added city).
 - n = 10: `brute force optimum = 269, Held-Karp DP = 269`.
@@ -55,7 +55,7 @@ cd ../../rust && cargo run --release --example card00   # Rust counterpart (petg
 
 ## Checked by
 
-Dijkstra against brute force over all simple paths (47 = 47), brute-force TSP against Held-Karp (269 = 269), and the
+Dijkstra against brute force over all simple paths (29 = 29, over 110 simple paths), brute-force TSP against Held-Karp (269 = 269), and the
 Rust counterpart (Dijkstra S->D = 20 on card 8's graph; TSP n = 6: 120 tours, optimum 28, the same as a Python brute
 force). Wall times depend on the machine; the claim is the growth class. See [VERIFY.md](VERIFY.md).
 

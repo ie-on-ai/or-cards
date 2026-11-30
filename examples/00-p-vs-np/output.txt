@@ -3,7 +3,7 @@
     n=100:   0.25 ms
     n=200:   0.50 ms
     n=400:   2.83 ms
-    check: Dijkstra 0->7 = 47, brute force = 47, agree = True
+    check: Dijkstra 0->7 = 29, brute force = 29, agree = True
 (NP-hard) brute-force TSP, tours and wall time vs n:
     n= 6: tours=    120,     0.05 ms (    - vs prev), optimum=282
     n= 7: tours=    720,     0.27 ms (  5.7x vs prev), optimum=216

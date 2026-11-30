@@ -22,7 +22,8 @@ for n in (50, 100, 200, 400):
     print(f"    n={n:>3}: {ms:6.2f} ms")
 # verify Dijkstra on a small fixed graph against brute force over all simple paths
 H = nx.gnp_random_graph(8, 0.5, seed=7)
-for u, v in H.edges(): H[u][v]["weight"] = int(np.random.default_rng(7).integers(1, 50))
+rng = np.random.default_rng(7)                           # one generator for all edges
+for u, v in H.edges(): H[u][v]["weight"] = int(rng.integers(1, 50))
 dj = nx.dijkstra_path_length(H, 0, 7)
 bf = min(sum(H[p[i]][p[i+1]]["weight"] for i in range(len(p)-1)) for p in nx.all_simple_paths(H, 0, 7))
 print(f"    check: Dijkstra 0->7 = {dj}, brute force = {bf}, agree = {dj == bf}")
