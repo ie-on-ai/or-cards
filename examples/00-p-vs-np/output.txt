@@ -11,4 +11,4 @@
     n= 9: tours=  40320,    15.80 ms (  8.1x vs prev), optimum=284
     n=10: tours= 362880,   135.80 ms (  8.6x vs prev), optimum=269
     check n=10: brute force optimum = 269, Held-Karp DP = 269, agree = True
-    takeaway: shortest path (P) stays in ms at n=400; TSP (NP-hard) brute force is ~minutes by n=12.
+    takeaway: shortest path (P) stays in ms at n=400; TSP (NP-hard) brute force reaches minutes by n=13 (estimate from the measured time per tour, not run).

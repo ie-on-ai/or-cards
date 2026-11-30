@@ -11,7 +11,7 @@ Versions: Python 3.12.12, NetworkX 3.7, NumPy 2.5.5; Rust petgraph 0.8.3 (rustc 
 | Rust card00: Dijkstra S->D | 20 | card 8 | pass |
 | Rust card00: TSP n=6 tours / optimum | 120 / 28 | Python brute force 28 | pass |
 Result: **PASS**. The contrast is the point: shortest path (P) stays in ms at n=400; TSP (NP-hard) brute force
-is ~minutes by n=12 (11! ~ 40M tours).
+is ~minutes by n=13 (12! ~ 479M tours at the measured ~0.37 µs per tour, about 3 min; an estimate, not run).
 Notes: wall times are machine-dependent (M5 Max); the claim is the growth *class*, not absolute ms. P vs NP is
 still open. OpenAI's ETH refutation (2026-10-26, official) gives a subexponential k-SAT algorithm, NOT a fast TSP
 algorithm — TSP's best exact algorithms still take ~2^n (Fortnow, Computational Complexity blog, 2026-10-28,

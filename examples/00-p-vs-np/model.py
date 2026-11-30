@@ -58,4 +58,4 @@ for n in (6, 7, 8, 9, 10):
     if n == 10: check = (opt, held_karp(dist))
     prev = ms
 print(f"    check n=10: brute force optimum = {check[0]}, Held-Karp DP = {check[1]}, agree = {check[0] == check[1]}")
-print("    takeaway: shortest path (P) stays in ms at n=400; TSP (NP-hard) brute force is ~minutes by n=12.")
+print("    takeaway: shortest path (P) stays in ms at n=400; TSP (NP-hard) brute force reaches minutes by n=13 (estimate from the measured time per tour, not run).")
