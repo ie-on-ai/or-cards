@@ -11,9 +11,9 @@ Data: synthetic (demand N(100,20), cost 4, price 10, salvage 1; Poisson(5) deman
 The continuous optimum 108.615 rounds to the integer optimum 109 (profit is flat near the top).
 
 ## Part B finite-horizon DP, 6 periods: PASS
-Backward DP over inventory -40..40, orders up to 40. Structural check (assert in code, run for periods 1, 4, 6): the optimal action is an (s,S) rule.
+Backward DP over inventory -40..40, orders up to 40. Structural check (asserted in code for all 6 periods, model.py L79-86; output.txt L17 shows it passing): the optimal action is an (s,S) rule.
 | quantity | DP | simulation of the DP policy (200000 runs) |
 |---|---|---|
 | expected total cost from stock 0 | 144.667 | 144.692 +- 0.088 |
 Policies found: period 1 s=2, S=15; period 4 s=3, S=13; period 6 s=-4, S=5.
-Limits: the simulation reuses the DP's own policy and demand model, so it checks the arithmetic of the DP, not the model assumptions. Periods 2, 3, 5 were not asserted.
+Limits: the simulation reuses the DP's own policy and demand model, so it checks the arithmetic of the DP, not the model assumptions.

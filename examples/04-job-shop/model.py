@@ -4,7 +4,7 @@
 
 Formulation (CP-SAT interval variables; s = start, d = duration, mu = machine, n_j = operations of job j):
     min   Cmax
-    s.t.  Cmax >= s[j,n_j] + d[j,n_j]                                   for every job j        (makespan_j)
+    s.t.  Cmax  = max_j (s[j,n_j] + d[j,n_j])                            for every job j        (makespan)
           s[j,k] >= s[j,k-1] + d[j,k-1]                                 for every job j, k >= 2 (precedence)
           s[j,k] + d[j,k] <= s[j',k']  or  s[j',k'] + d[j',k'] <= s[j,k]   same machine, every pair   (no_overlap)
           s[j,k] + d[j,k] <= a  or  s[j,k] >= a + l                    on the machine under maintenance (maintenance)

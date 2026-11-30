@@ -54,7 +54,7 @@
 # $$
 # \begin{aligned}
 # \min\quad & C_{\max} && \text{(makespan)} \\
-# \text{s.t.}\quad & C_{\max} \ge s_{j,n_j} + d_{j,n_j} && \forall\, j \quad \text{(makespan\_j)} \\
+# \text{s.t.}\quad & C_{\max} = \max_{j} \left( s_{j,n_j} + d_{j,n_j} \right) && \text{(makespan)} \\
 # & s_{j,k} \ge s_{j,k-1} + d_{j,k-1} && \forall\, j,\ k = 2, \dots, n_j \quad \text{(precedence)} \\
 # & s_{jk} + d_{jk} \le s_{j'k'} \ \lor\ s_{j'k'} + d_{j'k'} \le s_{jk} && \forall\, (j,k) \ne (j',k') \text{ with } \mu_{jk} = \mu_{j'k'} \quad \text{(no\_overlap)} \\
 # & s_{jk} + d_{jk} \le a \ \lor\ s_{jk} \ge a + \ell && \forall\, (j,k) \text{ with } \mu_{jk} = m_0 \quad \text{(maintenance)} \\
