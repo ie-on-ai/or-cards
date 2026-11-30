@@ -1,7 +1,7 @@
 # Content licence
 
 The text in this repository (the card summaries, the `VERIFY.md` notes, the READMEs, the catalog, the provenance
-record and the prose of the notebooks) is copyright (c) 2026 Kay Park and licensed under the Creative Commons
+record, the skill in `skills/` and the prose of the notebooks) is copyright (c) 2026 Kay Park and licensed under the Creative Commons
 Attribution 4.0 International licence (CC BY 4.0): <https://creativecommons.org/licenses/by/4.0/>
 
 You may share and adapt the material for any purpose, including commercially, if you give appropriate credit, link

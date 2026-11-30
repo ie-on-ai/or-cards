@@ -26,6 +26,8 @@ and will follow.
   24 also have `check.py` with its output `check_output.txt`.
 - `summaries/<NN>.md`: the summary of each card, with its sources. A card's text uses only figures that appear in its
   summary.
+- `skills/which-or-problem/`: an Agent Skill for choosing, building and checking an OR model with these cards
+  (`SKILL.md` and one reference file per algorithm type). The same skill is offered on the site's OR guide.
 - `rust/`: Rust counterparts (petgraph) of cards 0, 5-13 and 16, with their stored outputs `output-cardNN.txt`.
 - `kits/bumping-line/`: a synthetic wafer-level bumping and RDL line shared by cards 22 and 25, with its own check
   (`python3 kits/bumping-line/check_kit.py`, standard library only).
@@ -95,8 +97,8 @@ Copyright 2026 Kay Park.
 - **Code** (`*.py`, `*.rs`, `*.sh`, the code cells of the notebooks, the checker and its tests): Apache License 2.0
   (`LICENSE`), a permissive open-source licence: anyone may use, change and share it, also commercially, as long as the
   licence text and notices go with it.
-- **Text** (the summaries, `VERIFY.md` notes, READMEs, the catalog, the provenance record and the prose of the
-  notebooks): Creative Commons Attribution 4.0 International (CC BY 4.0), see
+- **Text** (the summaries, `VERIFY.md` notes, READMEs, the catalog, the provenance record, the skill in `skills/`
+  and the prose of the notebooks): Creative Commons Attribution 4.0 International (CC BY 4.0), see
   [`CONTENT-LICENSE.md`](CONTENT-LICENSE.md).
 - **Other people's work** keeps its own terms: third-party packages (the pinned `requirements.txt` of each example,
   petgraph in `rust/`), and the teaching sources, papers, patents, datasets and simulator that the cards link to or
