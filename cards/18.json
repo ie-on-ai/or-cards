@@ -1,0 +1,36 @@
+{
+  "id": "18",
+  "title": "WIP, cycle time and dispatching",
+  "section": "queueing",
+  "family": "queueing",
+  "class": "queueing-simulation",
+  "example": "WIP piles up; Little's law; FIFO vs SJF",
+  "tools": [
+    "simpy"
+  ],
+  "folder": "18-wip-dispatching",
+  "teaches": [
+    "littles-law",
+    "utilization-and-waiting",
+    "dispatching-rule",
+    "simulation-noise",
+    "paired-comparison"
+  ],
+  "checks": [
+    {
+      "check": "M/M/1 closed-form Wq and L against simulation at rho 0.50, 0.80, 0.95",
+      "kind": "simulation-vs-exact-value",
+      "passed": true
+    },
+    {
+      "check": "Little's law: L counted over time against lam*W counted per job",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "SJF non-preemptive M/G/1 (Phipps/Schrage) formula against simulation",
+      "kind": "simulation-vs-exact-value",
+      "passed": true
+    }
+  ]
+}

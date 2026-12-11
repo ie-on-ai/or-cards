@@ -1,0 +1,47 @@
+{
+  "id": "23",
+  "title": "Pooling (Haverly, SCIP)",
+  "section": "follow-ups",
+  "family": "lp-mip",
+  "tools": [
+    "scip-pyscipopt",
+    "scipy"
+  ],
+  "folder": "23-pooling",
+  "follows": [
+    "2"
+  ],
+  "teaches": [
+    "blending-linearity",
+    "local-vs-global-optimum",
+    "lp-relaxation",
+    "optimality-gap"
+  ],
+  "checks": [
+    {
+      "check": "1. Published numbers (MINLPLib haverly)",
+      "kind": "published-reference",
+      "passed": true
+    },
+    {
+      "check": "2. Hand calculation (global and local plans)",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "3. Brute force on the pool quality (2001 LPs over q)",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "4. Second solver, local NLP (SciPy SLSQP)",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "5. Sequential LP (naive guess-and-update loop)",
+      "kind": "property-check",
+      "passed": true
+    }
+  ]
+}

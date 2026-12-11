@@ -1,0 +1,39 @@
+{
+  "id": "21",
+  "title": "Maintenance and renewal",
+  "section": "stochastic",
+  "family": "stochastic",
+  "class": "markov-chain",
+  "example": "tool renewal / PM timing under failure risk",
+  "tools": [
+    "numpy"
+  ],
+  "folder": "21-maintenance-renewal",
+  "teaches": [
+    "preventive-maintenance",
+    "long-run-average-cost",
+    "absorbing-state"
+  ],
+  "checks": [
+    {
+      "check": "Hand check of the last states of the expected time to failure",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "Simulation of 200000 lives against the linear-system expected time to failure",
+      "kind": "simulation-vs-exact-value",
+      "passed": true
+    },
+    {
+      "check": "run to failure",
+      "kind": "simulation-vs-exact-value",
+      "passed": true
+    },
+    {
+      "check": "replace at age 8 weeks (best of 1..40)",
+      "kind": "simulation-vs-exact-value",
+      "passed": true
+    }
+  ]
+}

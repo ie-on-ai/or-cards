@@ -1,0 +1,8 @@
+(a) hand DP d[k][D] for k=0..4: [inf, inf, 7, 5, 5]  (0.01 ms)
+    cheapest S->D = 5
+(b) NetworkX bellman_ford S->D = 5, path [0, 2, 1, 4]
+    rustworkx bellman_ford S->D = 5.0
+(c) brute force cheapest simple path = 5, [0, 2, 1, 3, 4]
+(d) Dijkstra raises on the negative credit (needs non-negative weights)
+(e) adding A->B=1 makes a negative cycle; Bellman-Ford flags it (no finite optimum)
+    agree (cheapest 5, Dijkstra unusable, negative cycle flagged): True

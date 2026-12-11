@@ -1,0 +1,5 @@
+(a) NetworkX DSATUR coloring (0.08 ms): {0: 0, 2: 1, 1: 2, 3: 0, 4: 1}, 3 slots, proper = True
+(b) rustworkx coloring: {0: 0, 2: 1, 1: 2, 4: 1, 3: 0}, 3 slots, proper = True
+(c) brute-force chromatic number = 3
+    agree (3 slots, proper, greedy optimal here): True
+    note: greedy coloring is not optimal in general; on this graph it meets the chromatic number.

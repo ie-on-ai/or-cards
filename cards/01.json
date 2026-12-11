@@ -1,0 +1,77 @@
+{
+  "id": "1",
+  "title": "Product mix under capacity",
+  "section": "lp-mip",
+  "family": "lp-mip",
+  "class": "lp",
+  "example": "which package types take limited plating/bumping hours; shadow prices",
+  "tools": [
+    "discopt",
+    "highs",
+    "scipy",
+    "pulp"
+  ],
+  "folder": "01-product-mix",
+  "teaches": [
+    "shadow-price",
+    "lp-duality",
+    "bottleneck",
+    "binding-constraint",
+    "lp-relaxation",
+    "feasible-region",
+    "simplex-method",
+    "interior-point-method"
+  ],
+  "checks": [
+    {
+      "check": "PuLP + HiGHS plan / profit",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "Hand method: all 3 groups full, solve 3x3 `hours @ x = cap`",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "Perturb capacity +1 h on group 1/2/3, re-solve: profit gain",
+      "kind": "perturbed-resolve",
+      "passed": true
+    },
+    {
+      "check": "Solve the dual LP (min cap.y, A^T y >= profit): y, objective",
+      "kind": "duality-check",
+      "passed": true
+    },
+    {
+      "check": "PuLP constraint `.pi`",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "HiGHS interior point plan / profit",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "Every corner listed (pairs of boundary lines that meet inside all limits)",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "Hand-written tableau simplex, Dantzig's rule (largest profit per unit enters)",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "Shadow prices; +1 h re-solve gain",
+      "kind": "perturbed-resolve",
+      "passed": true
+    },
+    {
+      "check": "Whole units, every pair tried, +0..+5 h on group 2",
+      "kind": "property-check",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "complexity",
+    "title": "complexity"
+  },
+  {
+    "id": "lp",
+    "title": "LP"
+  },
+  {
+    "id": "mip",
+    "title": "MIP"
+  },
+  {
+    "id": "cp-sat",
+    "title": "CP-SAT"
+  },
+  {
+    "id": "traversal",
+    "title": "traversal"
+  },
+  {
+    "id": "components",
+    "title": "components"
+  },
+  {
+    "id": "ordering",
+    "title": "ordering"
+  },
+  {
+    "id": "shortest-path",
+    "title": "shortest path"
+  },
+  {
+    "id": "tree",
+    "title": "tree"
+  },
+  {
+    "id": "flow",
+    "title": "flow"
+  },
+  {
+    "id": "matching",
+    "title": "matching"
+  },
+  {
+    "id": "coloring",
+    "title": "coloring"
+  },
+  {
+    "id": "min-cost-flow",
+    "title": "min-cost flow"
+  },
+  {
+    "id": "routing",
+    "title": "routing"
+  },
+  {
+    "id": "dp-shortest-path",
+    "title": "DP / shortest path"
+  },
+  {
+    "id": "newsvendor-dp",
+    "title": "newsvendor / DP"
+  },
+  {
+    "id": "queueing-simulation",
+    "title": "queueing / simulation"
+  },
+  {
+    "id": "sim-opt",
+    "title": "sim-opt"
+  },
+  {
+    "id": "statistics",
+    "title": "statistics"
+  },
+  {
+    "id": "markov-chain",
+    "title": "Markov chain"
+  }
+]

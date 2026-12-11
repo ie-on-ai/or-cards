@@ -1,0 +1,33 @@
+{
+  "id": "19",
+  "title": "Simulation + optimization",
+  "section": "queueing",
+  "family": "queueing",
+  "class": "sim-opt",
+  "example": "buffer sizing on a line",
+  "tools": [
+    "simpy"
+  ],
+  "folder": "19-sim-opt-buffer",
+  "teaches": [
+    "simulation-noise",
+    "blocking"
+  ],
+  "checks": [
+    {
+      "check": "1. Exact answer: balanced birth-death chain with B+2 cells, TH = mu2*(1-pi0)",
+      "kind": "simulation-vs-exact-value",
+      "passed": true
+    },
+    {
+      "check": "3. Independent longer run (fresh seeds, 50000 time units, 30 replications)",
+      "kind": "repeat-run",
+      "passed": true
+    },
+    {
+      "check": "4. Neighbour B=4 in the same long run",
+      "kind": "repeat-run",
+      "passed": true
+    }
+  ]
+}

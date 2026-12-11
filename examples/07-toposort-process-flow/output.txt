@@ -1,0 +1,5 @@
+(a) NetworkX toposort (0.10 ms): ['wafer-start', 'oxidation', 'litho', 'etch', 'implant', 'anneal', 'metrology']
+    every prerequisite before its step: True
+(b) rustworkx order valid: True  ([0, 1, 2, 4, 3, 5, 6])
+(c) hand Kahn order valid: True  ([0, 1, 2, 3, 4, 5, 6])
+(d) after adding metrology->litho: is DAG = False, cycle = [(2, 3), (3, 5), (5, 6), (6, 2)]

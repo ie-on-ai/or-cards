@@ -1,0 +1,94 @@
+{
+  "id": "24",
+  "title": "Wafer-fab dispatching at scale (SMT2020, PySCFabSim)",
+  "section": "follow-ups",
+  "family": "queueing",
+  "tools": [
+    "pyscfabsim",
+    "scipy"
+  ],
+  "folder": "24-fab-dispatching",
+  "follows": [
+    "18"
+  ],
+  "teaches": [
+    "dispatching-rule",
+    "littles-law",
+    "re-entrant-flow",
+    "simulation-noise",
+    "paired-comparison",
+    "steady-state"
+  ],
+  "checks": [
+    {
+      "check": "Check 1: Little's law on the outputs",
+      "kind": "property-check",
+      "passed": null
+    },
+    {
+      "check": "Check 1: flow balance, releases minus completions per day against WIP rise per day",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "Check 2: one lot alone against a hand sum (part_4, part_3)",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "Check 3: second reader re-downloads the SMT2020 zip and re-checks quotations and report figures",
+      "kind": "published-reference",
+      "passed": true
+    },
+    {
+      "check": "Check 3: reference run is consistent with Little's law",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "Check 3: hand sum of processing time against reference cycle time / x-factor",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "Check 3: PySCFabSim against the reference run",
+      "kind": "published-reference",
+      "passed": false
+    },
+    {
+      "check": "Check 3: second published comparison (Stoeckermann et al., Table 5)",
+      "kind": "published-reference",
+      "passed": null
+    },
+    {
+      "check": "Check 4: data conversion against the copy PySCFabSim ships",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "Check 4: fresh replicate, seeds 5-9",
+      "kind": "repeat-run",
+      "passed": null
+    },
+    {
+      "check": "Check 4: initial-WIP lots finishing inside the window",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "Determinism: bash run.sh twice (cold and warm) prints identical output",
+      "kind": "repeat-run",
+      "passed": true
+    },
+    {
+      "check": "Determinism: check.py twice, identical apart from the corrected hand sum",
+      "kind": "repeat-run",
+      "passed": null
+    },
+    {
+      "check": "Determinism: check_examples.py --only 24 twice, PASS both times",
+      "kind": "repeat-run",
+      "passed": true
+    }
+  ]
+}

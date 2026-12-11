@@ -1,0 +1,2 @@
+die 15 = 6 hops
+DFS visited 16 dies

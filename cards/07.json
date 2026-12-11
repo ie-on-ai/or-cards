@@ -1,0 +1,44 @@
+{
+  "id": "7",
+  "title": "Topological sort (DAG)",
+  "section": "graph",
+  "family": "graph",
+  "class": "ordering",
+  "example": "recipe/process-step ordering; circular-flow detection",
+  "tools": [
+    "networkx",
+    "rustworkx",
+    "rust"
+  ],
+  "folder": "07-toposort-process-flow",
+  "teaches": [
+    "cycle-detection"
+  ],
+  "checks": [
+    {
+      "check": "(a) NetworkX toposort, every prereq before its step",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "(b) rustworkx topological_sort valid",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "(c) hand Kahn's algorithm valid",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "(d) add 6->2: is DAG / find_cycle",
+      "kind": "special-case",
+      "passed": true
+    },
+    {
+      "check": "Rust card07 toposort + cycle",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

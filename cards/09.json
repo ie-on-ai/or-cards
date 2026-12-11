@@ -1,0 +1,35 @@
+{
+  "id": "9",
+  "title": "Strongly connected components",
+  "section": "graph",
+  "family": "graph",
+  "class": "components",
+  "example": "re-entrant flow loops; deadlock cycles",
+  "tools": [
+    "networkx",
+    "rustworkx",
+    "rust"
+  ],
+  "folder": "09-scc-reentrant",
+  "teaches": [
+    "cycle-detection",
+    "re-entrant-flow"
+  ],
+  "checks": [
+    {
+      "check": "(b) rustworkx strongly_connected_components",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "(c) hand Kosaraju (finish order + transpose DFS)",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "Rust card09 kosaraju_scc",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

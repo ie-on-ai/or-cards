@@ -1,0 +1,2 @@
+P: Dijkstra S->D = 20
+NP-hard: TSP n=6 tours=120 optimum=28

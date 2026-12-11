@@ -1,0 +1,88 @@
+{
+  "id": "25",
+  "title": "Plating-tool PM timing with the descum q-time (MDP, value iteration; method of Geurtsen, Adan and Atan 2022), on the bumping-line kit",
+  "section": "follow-ups",
+  "family": "stochastic",
+  "tools": [
+    "highs",
+    "numpy",
+    "scipy"
+  ],
+  "folder": "25-plating-maintenance-qtime",
+  "follows": [
+    "21"
+  ],
+  "teaches": [
+    "mdp",
+    "bellman-recursion",
+    "preventive-maintenance",
+    "long-run-average-cost",
+    "blocking",
+    "q-time",
+    "curse-of-dimensionality",
+    "optimality-gap",
+    "simple-rule-vs-optimum"
+  ],
+  "checks": [
+    {
+      "check": "descum, end of up / down per step",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "plating, end of up / down per step",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "model means 1/p (h)",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "states",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "late PM start",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "PLB utilisation in the kit",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "VI (W = 1) against PM at the limit",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "2. Policy iteration against value iteration",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "3. LP of the MDP with HiGHS",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "4. Monte Carlo with its own step code and lot ages",
+      "kind": "simulation-vs-exact-value",
+      "passed": true
+    },
+    {
+      "check": "4. Monte Carlo: the late-lot term is a lower bound on every path",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "5. The paper's numbers (section F, W = 0)",
+      "kind": "published-reference",
+      "passed": null
+    }
+  ]
+}

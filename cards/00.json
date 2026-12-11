@@ -1,0 +1,46 @@
+{
+  "id": "0",
+  "title": "P vs NP: tractable vs hard",
+  "section": "prologue",
+  "family": "prologue",
+  "class": "complexity",
+  "example": "a carrier route to one tool (shortest path, in P) vs visiting every tool once (TSP, NP-hard); brute-force blow-up",
+  "tools": [
+    "networkx",
+    "rust"
+  ],
+  "folder": "00-p-vs-np",
+  "teaches": [
+    "np-hardness",
+    "combinatorial-explosion",
+    "heuristic-vs-exact",
+    "tsp"
+  ],
+  "checks": [
+    {
+      "check": "(P) brute force over all simple paths 0->7 (110 paths)",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "(NP) TSP brute force n=6..10, tours=(n-1)!",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "(NP) n=10 optimum: brute force vs Held-Karp DP",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "Rust card00: Dijkstra S->D",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "Rust card00: TSP n=6 tours / optimum",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

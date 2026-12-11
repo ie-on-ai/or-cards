@@ -1,0 +1,4 @@
+# The commit of github.com/ie-on-ai/engineer-ontology whose onto this repository runs. bin/onto
+# builds it once, outside this tree. Move the pin in a commit of its own, after bin/onto check,
+# bin/onto write --check and python3 -m unittest discover -s tests pass with the new commit.
+b1dffb19b0008ef7a01bec6cd718243917df1e2e

@@ -1,0 +1,53 @@
+{
+  "id": "20",
+  "title": "Demand / volume forecasting",
+  "section": "forecasting",
+  "family": "forecasting",
+  "class": "statistics",
+  "example": "beat the seasonal-naive forecast on generated monthly series",
+  "tools": [
+    "statsforecast"
+  ],
+  "folder": "20-forecasting",
+  "teaches": [
+    "forecast-baseline",
+    "paired-comparison"
+  ],
+  "checks": [
+    {
+      "check": "1. Generator: the recipe typed again from the docstring",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "2. Forecasts by a second path: fit then predict against the single forecast call",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "3. MASE: utilsforecast.losses.mase and a hand numpy computation",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "4. Noiseless pure season",
+      "kind": "special-case",
+      "passed": null
+    },
+    {
+      "check": "5. Bootstrap: scipy.stats.bootstrap with the same seed, and seed 1",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "6. Fresh replicate, seeds 50..99",
+      "kind": "repeat-run",
+      "passed": true
+    },
+    {
+      "check": "7. Determinism: bash run.sh run three times",
+      "kind": "repeat-run",
+      "passed": true
+    }
+  ]
+}

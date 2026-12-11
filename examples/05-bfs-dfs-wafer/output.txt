@@ -1,0 +1,5 @@
+(a) BFS hop distances from die 0 (0.05 ms): die 15 = 6 hops
+    brute force over all simple paths 0->15: 6 hops
+(b) DFS preorder from die 0: 16 dies visited, all 16 reached = True
+(c) adjacency list == adjacency matrix for every die: True
+    die 0 neighbours (list) = [1, 4]; die 15 hops = 6 (3 right + 3 down)

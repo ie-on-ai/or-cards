@@ -1,0 +1,31 @@
+{
+  "id": "6",
+  "title": "Connected components / union-find",
+  "section": "graph",
+  "family": "graph",
+  "class": "components",
+  "example": "defect clustering: scratch vs random particles",
+  "tools": [
+    "networkx",
+    "rustworkx",
+    "rust"
+  ],
+  "folder": "06-components-defect-cluster",
+  "checks": [
+    {
+      "check": "(b) rustworkx connected_components (failing dies only)",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "(c) hand union-find",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "Rust card06 connected_components",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "prologue",
+    "title": "Prologue"
+  },
+  {
+    "id": "lp-mip",
+    "title": "LP / MIP"
+  },
+  {
+    "id": "graph",
+    "title": "Network / Graph"
+  },
+  {
+    "id": "dp",
+    "title": "DP"
+  },
+  {
+    "id": "queueing",
+    "title": "Queueing / Simulation"
+  },
+  {
+    "id": "forecasting",
+    "title": "Forecasting"
+  },
+  {
+    "id": "stochastic",
+    "title": "Stochastic"
+  }
+]

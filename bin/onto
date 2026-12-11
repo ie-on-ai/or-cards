@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Runs onto, the checker of this repository's books (ontology.json, cards/, lists/), on this checkout:
+# bin/onto check, bin/onto write --check, bin/onto index, bin/onto sql "...". onto comes from the
+# public repository github.com/ie-on-ai/engineer-ontology, and tools/onto.pin names the commit this
+# repository runs. That commit is built once with Rust's cargo, outside this tree, and kept under
+# its id. ONTO_SOURCE may name a local clone of that repository to build from instead.
+url="https://github.com/ie-on-ai/engineer-ontology.git"
+root="$(cd "$(dirname "$0")/.." && pwd -P)" || exit 70
+pin="$(grep -v -e '^#' -e '^[[:space:]]*$' "$root/tools/onto.pin" 2>/dev/null | head -n 1 | tr -d '[:space:]')"
+[[ "$pin" =~ ^[0-9a-f]{40}$ ]] || { echo "onto: tools/onto.pin must hold one full commit id of $url" >&2; exit 70; }
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/engineer-ontology"
+bin="$cache/$pin/onto"
+if [ ! -x "$bin" ]; then
+  command -v cargo >/dev/null || { echo "onto: building onto needs Rust's cargo (https://rustup.rs)" >&2; exit 70; }
+  repo="${ONTO_SOURCE:-$cache/source.git}"
+  if ! git -C "$repo" cat-file -e "$pin^{commit}" 2>/dev/null; then
+    [ -z "$ONTO_SOURCE" ] || { echo "onto: commit $pin is not in $ONTO_SOURCE" >&2; exit 70; }
+    if ! { [ -d "$repo" ] || git init --quiet --bare "$repo"; } || ! git -C "$repo" fetch --quiet "$url" '+refs/heads/*:refs/heads/*'; then
+      echo "onto: could not fetch $url" >&2; exit 70
+    fi
+    git -C "$repo" cat-file -e "$pin^{commit}" 2>/dev/null || { echo "onto: commit $pin is not in $url" >&2; exit 70; }
+  fi
+  mkdir -p "${bin%/*}" && work="$(mktemp -d "${bin%/*}/build-XXXXXX")" || exit 70
+  git -C "$repo" archive "$pin" | tar -x -f - -C "$work"
+  if [ -f "$work/Cargo.toml" ] && ONTO_COMMIT="$pin" CARGO_TARGET_DIR="$work/target" cargo build --quiet --locked -p onto --manifest-path "$work/Cargo.toml" >&2; then
+    mv "$work/target/debug/onto" "$bin"
+  fi
+  rm -rf "$work"
+  [ -x "$bin" ] || { echo "onto: commit $pin of $url did not build" >&2; exit 70; }
+fi
+ONTO_ROOT="$root" exec "$bin" "$@"

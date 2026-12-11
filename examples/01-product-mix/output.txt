@@ -1,0 +1,67 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+discopt 0.12.0: status='optimal' (60.6 ms)
+plan A,B,C = [20. 15. 15.]  profit = 2000.0
+shadow prices (profit per extra hour) = [10.  8.  4.]
+  +1 h on group 1: profit gain = 10.0000  (shadow price 10.0000)
+  +1 h on group 2: profit gain = 8.0000  (shadow price 8.0000)
+  +1 h on group 3: profit gain = 4.0000  (shadow price 4.0000)
+dual LP: y = [10.  8.  4.]  dual objective = 2000.0
+hand solve of 3x3 system: [20. 15. 15.]
+PuLP 4.2.0 + HiGHS: Optimal (0.2 ms)
+plan = [20.0, 15.0, 15.0]  profit = 2000.0
+PuLP duals (pi) = [10.0, 8.0, 3.9999999999999996]
+
+== 검증 ==
+PASS plan feasible: hours <= capacity, x >= 0 (tol 1e-09)
+PASS +1 h re-solve gain = shadow price, every group (tol 1e-09)
+PASS dual LP objective = primal objective (tol 1e-09)
+PASS dual LP y = shadow prices, every group (tol 1e-09)
+PASS hand solve of hours @ x = cap = plan, every product (tol 1e-09)
+PASS exported .mps in HiGHS: objective (tol 1e-09)
+PASS exported .mps in HiGHS: x, every product (tol 1e-09)
+PASS exported .mps in HiGHS: row duals, every group (tol 1e-09)
+PASS SciPy linprog: objective (tol 1e-09)
+PASS SciPy linprog: x, every product (tol 1e-09)
+PASS SciPy linprog: shadow prices, every group (tol 1e-09)
+PASS PuLP + HiGHS: objective (tol 1e-09)
+PASS PuLP + HiGHS: x, every product (tol 1e-09)
+PASS PuLP + HiGHS: duals, every group (tol 1e-09)
+two products on a plane (card 1 without C)
+HiGHS dual simplex: plan A,B = [20. 30.]  profit = 1700.0000
+HiGHS interior point: plan A,B = [20. 30.]  profit = 1700.0000
+  group 1: used 70.0000 of 100 h, shadow price 0.0000
+  group 2: used 80.0000 of 80 h, shadow price 10.0000
+  group 3: used 90.0000 of 90 h, shadow price 10.0000
+corners of the shape (A, B) and their profit:
+  (0.0000, 0.0000)  profit 0.0000
+  (30.0000, 0.0000)  profit 1200.0000
+  (20.0000, 30.0000)  profit 1700.0000
+  (0.0000, 40.0000)  profit 1200.0000
+simplex walk with Dantzig's rule: (0.0000, 0.0000) -> (30.0000, 0.0000) -> (20.0000, 30.0000)  steps = 2
+one extra hour on each group, re-solved (fractional units allowed):
+  +1 h on group 1: plan A,B = [20. 30.]  profit gain = 0.0000
+  +1 h on group 2: plan A,B = [19.8 30.6]  profit gain = 10.0000
+  +1 h on group 3: plan A,B = [20.4 29.8]  profit gain = 10.0000
+whole units only (every whole plan tried) against fractional units (HiGHS), extra hours on group 2:
+  +0 h: best whole plan A,B = (20, 30)  profit = 1700   fractional profit = 1700.0000
+  +1 h: best whole plan A,B = (20, 30)  profit = 1700   fractional profit = 1710.0000
+  +2 h: best whole plan A,B = (20, 30)  profit = 1700   fractional profit = 1720.0000
+  +3 h: best whole plan A,B = (19, 32)  profit = 1720   fractional profit = 1730.0000
+  +4 h: best whole plan A,B = (19, 32)  profit = 1720   fractional profit = 1740.0000
+  +5 h: best whole plan A,B = (19, 33)  profit = 1750   fractional profit = 1750.0000
+
+== 검증 ==
+PASS interior point plan = simplex plan (tol 1e-09)
+PASS interior point profit = simplex profit (tol 1e-09)
+PASS best listed corner = HiGHS plan (tol 1e-09)
+PASS best listed corner profit = HiGHS profit (tol 1e-09)
+PASS no listed corner beats the HiGHS profit (tol 1e-09)
+PASS hand simplex walk ends at the HiGHS plan (tol 1e-09)
+PASS every corner on the walk is a listed corner (tol 1e-09)
+PASS +1 h re-solve gain = shadow price, every group (tol 1e-09)
+PASS group with spare hours has shadow price 0 (tol 1e-09)
+PASS whole-unit best with no extra hour = LP profit (tol 1e-09)
+PASS whole units never beat fractional units, every extra hour (tol 1e-09)
+PASS fractional profit rises by the shadow price per hour, +0 to +5 h (tol 1e-09)
+PASS +5 h: whole-unit profit = fractional profit (tol 1e-09)

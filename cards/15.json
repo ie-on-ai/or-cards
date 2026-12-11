@@ -1,0 +1,33 @@
+{
+  "id": "15",
+  "title": "Material-handling routing (VRP)",
+  "section": "graph",
+  "family": "graph",
+  "class": "routing",
+  "example": "OHT/AMR delivery rounds with carrier capacity (follows 8)",
+  "tools": [
+    "or-tools-routing"
+  ],
+  "folder": "15-material-routing",
+  "follows": [
+    "8"
+  ],
+  "teaches": [
+    "tsp",
+    "np-hardness",
+    "heuristic-vs-exact",
+    "combinatorial-explosion"
+  ],
+  "checks": [
+    {
+      "check": "Brute force over all 8! orders x 9 cut points (8 stops)",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "Exact Held-Karp DP over stop subsets, then best split into two feasible subsets (8 and 12 stops)",
+      "kind": "independent-algorithm",
+      "passed": true
+    }
+  ]
+}

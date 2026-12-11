@@ -1,0 +1,40 @@
+{
+  "id": "12",
+  "title": "Bipartite matching",
+  "section": "graph",
+  "family": "graph",
+  "class": "matching",
+  "example": "job-to-machine / test-handler assignment",
+  "tools": [
+    "networkx",
+    "rustworkx",
+    "rust"
+  ],
+  "folder": "12-matching-assignment",
+  "teaches": [
+    "assignment",
+    "simple-rule-vs-optimum"
+  ],
+  "checks": [
+    {
+      "check": "(b) rustworkx max_weight_matching(max_cardinality)",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "(c) brute force largest endpoint-disjoint edge set",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "(d) naive first-come greedy",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "Rust card12 maximum_matching",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

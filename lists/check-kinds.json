@@ -1,0 +1,57 @@
+[
+  {
+    "id": "second-implementation",
+    "title": "Second implementation",
+    "description": "The same model solved again by other code (another solver, library, language or code path) and giving the same result. When the other code uses a different method on the same model, the entry is an independent algorithm."
+  },
+  {
+    "id": "independent-algorithm",
+    "title": "Independent algorithm",
+    "description": "A different method reaches the same answer (for example Held-Karp against brute force, Prim against Kruskal, policy iteration or an LP against value iteration, basis algebra against a solver), whoever coded it."
+  },
+  {
+    "id": "brute-force-enumeration",
+    "title": "Brute-force enumeration",
+    "description": "All candidates are listed (paths, permutations, subsets, vertices, order patterns, grid values) and the best is compared with the answer, or the count of candidates is compared with a formula."
+  },
+  {
+    "id": "hand-calculation",
+    "title": "Hand calculation",
+    "description": "Arithmetic shown in the file that can be redone with a calculator; a coded solve is not a hand calculation, whatever the file calls it."
+  },
+  {
+    "id": "duality-check",
+    "title": "Duality check",
+    "description": "The dual LP, a strong-duality equality or a min-cut value is computed and compared with the primal answer."
+  },
+  {
+    "id": "perturbed-resolve",
+    "title": "Re-solve at perturbed data",
+    "description": "The model is solved again with a limit, cost or ceiling changed a little, and the change in the answer is compared with the shadow price or range."
+  },
+  {
+    "id": "simulation-vs-exact-value",
+    "title": "Simulation against exact value",
+    "description": "A simulation or Monte Carlo estimate is compared, inside its confidence interval, with a closed-form, exact-chain, DP or formula value."
+  },
+  {
+    "id": "property-check",
+    "title": "Property check",
+    "description": "The answer is tested for a property it must have: feasibility, valid order, conservation law, structural shape, or a bound (a relaxation no worse than the optimum, a naive rule no better than it, a lower-bound claim)."
+  },
+  {
+    "id": "published-reference",
+    "title": "Published reference",
+    "description": "A value, table or reference run from a published source or a downloaded data set is compared with the card's result."
+  },
+  {
+    "id": "repeat-run",
+    "title": "Repeat run",
+    "description": "The experiment is run again, either for identical output (determinism, same input and seeds) or as a fresh replicate (new seeds, longer horizon) to see whether a statistical result holds again."
+  },
+  {
+    "id": "special-case",
+    "title": "Special case",
+    "description": "A constructed case with a known answer or known refusal, such as a noiseless series, an added cycle or a negative weight."
+  }
+]

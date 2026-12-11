@@ -1,0 +1,43 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+demand [20, 50, 10, 50, 50, 10, 20, 40]  S=100.0 H=1.0
+discopt 0.12.0 uncapacitated : {'obj': 480.0, 'x': [80, 0, 0, 110, 0, 0, 60, 0], 'status': 'optimal', 'gap': 0.0, 'bound': 480.0, 'secs': 0.2023}
+PuLP + HiGHS uncapacitated : {'obj': 480.0, 'x': [80, 0, 0, 110, 0, 0, 60, 0], 'status': 'Optimal', 'gap': 0.0, 'bound': 480.0, 'secs': 0.0016}
+PuLP + SCIP_PY uncapacitated : {'obj': 480.0, 'x': [80, 0, 0, 110, 0, 0, 60, 0], 'status': 'Optimal', 'gap': None, 'bound': None, 'secs': 0.0024}
+Wagner-Whitin DP    : (480.0, [80, 0, 0, 110, 0, 0, 60, 0])
+naive every week    : 800.0  gap vs optimum = 66.7%
+discopt cap=90        : {'obj': 520.0, 'x': [80, 0, 0, 50, 60, 0, 60, 0], 'status': 'optimal', 'gap': 0.0, 'bound': 520.0, 'secs': 0.0224}
+PuLP + HiGHS cap=90        : {'obj': 520.0, 'x': [80, 0, 0, 50, 60, 0, 60, 0], 'status': 'Optimal', 'gap': 0.0, 'bound': 520.0, 'secs': 0.0059}
+brute force 2^8 cap : (520.0, [80, 0, 0, 50, 80, 0, 0, 40])
+LP relaxation, tight big-M (remaining demand) -> 253.992165 (true optimum 480)
+LP relaxation, loose big-M = 1000 -> 25.0 (true optimum 480)
+MIP optimality gap requested 0, status Optimal
+
+== 검증 ==
+PASS discopt uncapacitated: balance, big-M link, x, I >= 0, y binary (tol 1e-09)
+PASS discopt uncapacitated: gap and bound close (gap 0, bound = cost) (tol 1e-09)
+PASS Wagner-Whitin: cost (tol 1e-09)
+PASS Wagner-Whitin: x, I, y, every week (tol 1e-09)
+PASS exported .mps in HiGHS: cost (tol 1e-09)
+PASS exported .mps in HiGHS: x, I, y, every week (tol 1e-09)
+PASS exported .mps in SCIP: cost (tol 1e-09)
+PASS exported .mps in SCIP: x, I, y, every week (tol 1e-09)
+PASS PuLP + HiGHS: cost (tol 1e-09)
+PASS PuLP + HiGHS: x, I, y, every week (tol 1e-09)
+PASS PuLP + SCIP_PY: cost (tol 1e-09)
+PASS PuLP + SCIP_PY: x, I, y, every week (tol 1e-09)
+PASS naive rule costs more than the optimum (strictly greater)
+PASS discopt capacitated: balance, link with M = capacity, x <= capacity, y binary (tol 1e-09)
+PASS discopt capacitated: cost recomputed from the plan (tol 1e-09)
+PASS brute force 2^8: cost (tol 1e-09)
+PASS brute force 2^8: plan feasible, cost recomputed (tol 1e-09)
+PASS exported .mps in HiGHS, capacitated: cost (tol 1e-09)
+PASS exported .mps in HiGHS, capacitated: plan feasible, cost recomputed (tol 1e-09)
+PASS exported .mps in SCIP, capacitated: cost (tol 1e-09)
+PASS exported .mps in SCIP, capacitated: plan feasible, cost recomputed (tol 1e-09)
+PASS PuLP + HiGHS, capacitated: cost (tol 1e-09)
+PASS PuLP + HiGHS, capacitated: plan feasible, cost recomputed (tol 1e-09)
+PASS LP relaxation (tight big-M (remaining demand)): exported .mps in HiGHS (tol 1e-09)
+PASS LP relaxation (tight big-M (remaining demand)): at most the true optimum (tol 1e-09)
+PASS LP relaxation (loose big-M = 1000): exported .mps in HiGHS (tol 1e-09)
+PASS LP relaxation (loose big-M = 1000): at most the true optimum (tol 1e-09)

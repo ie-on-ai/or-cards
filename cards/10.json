@@ -1,0 +1,36 @@
+{
+  "id": "10",
+  "title": "Minimum spanning tree",
+  "section": "graph",
+  "family": "graph",
+  "class": "tree",
+  "example": "least-cable tool/sensor layout",
+  "tools": [
+    "networkx",
+    "rustworkx",
+    "rust"
+  ],
+  "folder": "10-mst-facility",
+  "checks": [
+    {
+      "check": "(b) rustworkx minimum_spanning_tree",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "(c) NetworkX Prim MST",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "(d) brute force over 126 five-edge subsets",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "Rust card10 min_spanning_tree",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

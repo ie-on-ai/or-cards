@@ -1,0 +1,76 @@
+{
+  "id": "3",
+  "title": "Lot sizing with setups",
+  "section": "lp-mip",
+  "family": "lp-mip",
+  "class": "mip",
+  "example": "big lots and inventory vs small lots and changeovers",
+  "tools": [
+    "discopt",
+    "highs",
+    "scip",
+    "pulp"
+  ],
+  "folder": "03-lot-sizing",
+  "teaches": [
+    "np-hardness",
+    "simple-rule-vs-optimum",
+    "big-m",
+    "lp-relaxation",
+    "optimality-gap",
+    "alternative-optima",
+    "setup-vs-holding-cost"
+  ],
+  "checks": [
+    {
+      "check": "HiGHS MIP (uncapacitated)",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "SCIP (via PuLP SCIP_PY) cross-check",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "Wagner-Whitin DP (own code, `wagner_whitin`)",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "Naive \"produce every week\"",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "Capacitated variant (90 units/week), HiGHS",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "Brute force over all 2^8 setup patterns, capacitated",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "LP relaxation bound, tight big-M / big-M = 1000",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "Exported .mps solved by HiGHS (highspy) and SCIP (pyscipopt)",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "Capacitated plans: every constraint met, cost recomputed",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "Exported relaxed model solved by HiGHS gives the same relaxation value",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "8",
+  "title": "Dijkstra shortest path",
+  "section": "graph",
+  "family": "graph",
+  "class": "shortest-path",
+  "example": "OHT/AMR fastest route between tools",
+  "tools": [
+    "networkx",
+    "rustworkx",
+    "rust"
+  ],
+  "folder": "08-dijkstra-oht",
+  "checks": [
+    {
+      "check": "(b) rustworkx graph_dijkstra_shortest_path_lengths",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "(c) brute force cheapest simple path",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "Rust card08 dijkstra",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

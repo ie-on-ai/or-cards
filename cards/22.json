@@ -1,0 +1,86 @@
+{
+  "id": "22",
+  "title": "Shadow-price validity ranges (HiGHS ranging), on the bumping-line kit",
+  "section": "follow-ups",
+  "family": "lp-mip",
+  "tools": [
+    "discopt",
+    "highs",
+    "scipy"
+  ],
+  "folder": "22-shadow-price-ranges",
+  "follows": [
+    "1"
+  ],
+  "teaches": [
+    "shadow-price",
+    "shadow-price-range",
+    "lp-duality",
+    "binding-constraint",
+    "degeneracy",
+    "bottleneck",
+    "re-entrant-flow"
+  ],
+  "checks": [
+    {
+      "check": "Coefficient table against the kit",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "Dual LP, wafer line",
+      "kind": "duality-check",
+      "passed": true
+    },
+    {
+      "check": "Dual LP, panel line",
+      "kind": "duality-check",
+      "passed": true
+    },
+    {
+      "check": "RHS ranges by basis algebra, both lines",
+      "kind": "independent-algorithm",
+      "passed": true
+    },
+    {
+      "check": "Re-solve at both ends of every binding range, +-0.01 h",
+      "kind": "perturbed-resolve",
+      "passed": true
+    },
+    {
+      "check": "Cost ranges, re-solve 0.01 inside/outside every finite end",
+      "kind": "perturbed-resolve",
+      "passed": true
+    },
+    {
+      "check": "Order-ceiling ranges, re-solve both ends +-0.01 lot",
+      "kind": "perturbed-resolve",
+      "passed": true
+    },
+    {
+      "check": "Hand derivation, reduced case",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "discopt solve() against HiGHS on the exported .mps, both lines",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "Earlier direct HiGHS build against the exported-file solve, both lines",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "Plan feasibility (13 rows, 0 <= x <= orders)",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "SciPy linprog on the wafer line: profit, plan, prices",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

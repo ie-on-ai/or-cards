@@ -1,0 +1,35 @@
+{
+  "id": "13",
+  "title": "Graph coloring",
+  "section": "graph",
+  "family": "graph",
+  "class": "coloring",
+  "example": "conflicting test operations into time slots",
+  "tools": [
+    "networkx",
+    "rustworkx",
+    "rust"
+  ],
+  "folder": "13-coloring-test-schedule",
+  "teaches": [
+    "np-hardness",
+    "heuristic-vs-exact"
+  ],
+  "checks": [
+    {
+      "check": "(b) rustworkx graph_greedy_color(Saturation)",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "(c) brute-force chromatic number (k=1,2,3)",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "Rust card13 dsatur_coloring",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

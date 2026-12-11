@@ -1,0 +1,47 @@
+{
+  "id": "17",
+  "title": "Inventory and safety stock",
+  "section": "dp",
+  "family": "dp",
+  "class": "newsvendor-dp",
+  "example": "order-up-to levels under demand uncertainty",
+  "tools": [
+    "numpy",
+    "scipy"
+  ],
+  "folder": "17-inventory",
+  "teaches": [
+    "newsvendor-critical-ratio",
+    "order-up-to-policy",
+    "bellman-recursion",
+    "curse-of-dimensionality",
+    "setup-vs-holding-cost"
+  ],
+  "checks": [
+    {
+      "check": "brute force over integer Q 0..200 (profit by numerical integration)",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "brute force over Q 0..200 with 10^6 Monte Carlo draws",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "expected profit at Q*: integral / Monte Carlo",
+      "kind": "simulation-vs-exact-value",
+      "passed": true
+    },
+    {
+      "check": "Structural check: the optimal action is an (s,S) rule in all 6 periods",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "expected total cost from stock 0",
+      "kind": "simulation-vs-exact-value",
+      "passed": true
+    }
+  ]
+}

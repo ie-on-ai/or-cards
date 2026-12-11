@@ -1,0 +1,21 @@
+A expected weeks to failure from states 1..4: [9.8214 6.4286 4.6429 2.5   ]
+A simulated mean life: 9.8300 +- 0.0283
+B run-to-failure: 10.1818 per week
+B fixed interval n=4,8,12,8: {4: 10.2735, 8: 9.1695, 12: 9.4775}
+B best interval n=8 weeks: 9.1695 per week (9.9% below run-to-failure)
+B simulated run-to-failure: 10.1804 +- 0.0336
+B simulated n=8: 9.1807 +- 0.0629
+
+== 검증 ==
+PASS P: every row sums to 1, no negative entry, F absorbing (tol 1e-12)
+PASS A: first-step equations t = 1 + Q t hold for every state (tol 1e-12)
+PASS A: hand back-substitution t4, t3, t2, t1 = linear solve, every state (tol 1e-12)
+PASS A: expected life from state 1 = sum of survival probabilities (tol 1e-9)
+PASS A: every one of the 200000 simulated lives ended in a failure (exact)
+PASS A: simulated mean life inside its 95 % interval around the linear solve
+PASS B: cost rate for every n = 1 to 40 by the life-length distribution (tol 1e-12)
+PASS B: best interval is the same by both routes (exact)
+PASS B: run-to-failure rate = failure cost / expected life from the sum route (tol 1e-9)
+PASS B: simulated run-to-failure rate inside its 95 % interval around the formula
+PASS B: simulated n=8 rate inside its 95 % interval around the formula
+PASS simulation reproducible: same seed gives the same lives and cost rate (exact)

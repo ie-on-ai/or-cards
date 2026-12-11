@@ -1,0 +1,89 @@
+Running HiGHS 1.16.0 (git hash: f3f113d): Copyright (c) 2026 under MIT licence terms
+Includes third-party software components, see THIRD_PARTY_NOTICES.md for full details
+numpy 2.5.4, scipy 1.18.1, HiGHS 1.16.0 (highspy)
+
+== A. The kit's descum -> bump plating segment (kit check passed) ==
+step = mean bump-plating time per lot 60 min; PM every 60 lots, window 12 lots early, PM 4 steps; q-time 8 steps; zone cap 6 lots
+per-step end probabilities: descum up 0.0247, down 0.3935; plating up 0.0198, down 0.2835
+mean up / down in the model (1 / end probability, h): descum 40.5 / 2.54, plating 50.5 / 3.53
+PM start counted late when zone + 4 > 8, i.e. zone >= 5 lots
+states 2590; VI (W = 1) iterations 5894, bounds on the best reward [0.847027, 0.847111]
+
+== B. Policy with the q-time term: when to stop plating ==
+W = 1:
+policy (descum-plating), lots to the limit -> when to start the PM (zone in lots):
+  U-U              1~12: never
+  U-D              1~12: always
+  B-D (zone full)  1~12: always
+  D-D              1: always; 2~6: zone in [0, 1, 2, 3, 4, 6]; 7~12: zone <= 4
+  D-U (zone > 0)   1~12: never
+  D-S (zone 0)     1~12: always
+W = 5:
+policy (descum-plating), lots to the limit -> when to start the PM (zone in lots):
+  U-U              1: zone in [4, 5, 6]; 2~11: zone in [4]; 12: never
+  U-D              1~12: always
+  B-D (zone full)  1~5: always; 6~12: never
+  D-D              1: zone in [0, 1, 2, 3, 4, 6]; 2~12: zone <= 4
+  D-U (zone > 0)   1~12: never
+  D-S (zone 0)     1~12: always
+
+== C. Manager view: each rule, exact long-run figures per day ==
+  every 60 h of clock    20.881 lots/day (-0.146 %), late lots 1.065/day, zone at PM start 3.815, PMs at the limit 100.0 %
+  at the limit           20.912 lots/day (+0.000 %), late lots 0.952/day, zone at PM start 3.747, PMs at the limit 100.0 %
+  window, zone empty     20.943 lots/day (+0.151 %), late lots 0.918/day, zone at PM start 3.582, PMs at the limit 81.0 %
+  window, zone <= 4      20.935 lots/day (+0.112 %), late lots 0.806/day, zone at PM start 3.686, PMs at the limit 41.1 %
+  VI, W = 0              21.151 lots/day (+1.146 %), late lots 0.822/day, zone at PM start 3.394, PMs at the limit 72.6 %
+  VI, W = 1              21.150 lots/day (+1.141 %), late lots 0.820/day, zone at PM start 3.392, PMs at the limit 72.7 %
+  VI, W = 5              21.070 lots/day (+0.760 %), late lots 0.798/day, zone at PM start 3.406, PMs at the limit 31.1 %
+  no PM (upper bound)    21.894 lots/day
+
+== D. Checks: policy iteration, HiGHS LP, reading B ==
+  W = 1: VI policy 0.847069 in [0.847027, 0.847111], PI 0.847069 (4 iterations, 0 visited states differ), LP 0.847069 (336 window states used, same action as VI 336)
+  W = 0: VI policy 0.881300 in [0.881256, 0.881344], PI 0.881300 (3 iterations, 0 visited states differ), LP 0.881300 (336 window states used, same action as VI 336)
+  W = 5: VI policy 0.711637 in [0.711601, 0.711672], PI 0.711637 (4 iterations, 0 visited states differ), LP 0.711637 (336 window states used, same action as VI 336)
+  reading B, W = 1: at the limit 20.912 lots/day and 0.952 late, VI 21.060 (+0.712 %) and 0.836 late
+
+== E. Monte Carlo of the pair with lot ages, own step code, 400 runs x 20000 steps after 2000 warm-up ==
+  at the limit: 20.915 +- 0.009 lots/day (exact 20.912), late lots 0.953 +- 0.006 (exact 0.952)
+    re-descum lots per day 1.876 +- 0.011: in the zone at a late PM start 0.953, at another PM start 0.041, entered during a PM 0.068, met a plating stop 0.814; late-start lots plated in time: 0
+  window, zone <= 4: 20.939 +- 0.009 lots/day (exact 20.935), late lots 0.807 +- 0.006 (exact 0.806)
+    re-descum lots per day 1.898 +- 0.011: in the zone at a late PM start 0.807, at another PM start 0.176, entered during a PM 0.064, met a plating stop 0.851; late-start lots plated in time: 0
+  VI, W = 1: 21.153 +- 0.008 lots/day (exact 21.150), late lots 0.819 +- 0.006 (exact 0.820)
+    re-descum lots per day 1.627 +- 0.011: in the zone at a late PM start 0.819, at another PM start 0.039, entered during a PM 0.070, met a plating stop 0.698; late-start lots plated in time: 0
+
+== F. Method check: the paper's toy problem, W = 0, Table 1 grid ==
+Figure 6 instance: states 9592, VI iterations 18762, bounds [0.680033, 0.680101], at the limit 0.669302, VI 0.680067, improvement 1.608 %
+reading A:
+instances 864 (paper: 863); example mean [smallest, largest] | paper Mean, Minimum row, Maximum row
+  throughput        1.661 [   0.045,    3.812] |    1.129    0.002    3.318
+  buffer           -5.222 [ -32.886,    1.931] |    0.937    5.701   -3.112
+  buffer start    -40.679 [ -77.337,   -8.976] |  -31.875    2.620  -82.143
+  buffer during   -18.527 [ -64.589,   -2.492] |   -7.928    2.274  -37.238
+  window          -55.910 [ -82.839,  -41.413] |  -56.158  -23.065  -90.225
+  instances above 3.318 %: 7
+PI optimum inside the VI bounds: 864 of 864; max relative gap VI policy vs PI 3.9e-15; instances where PI and VI choose differently in a visited state: 0
+reading B: throughput improvement mean 0.778 [0.015, 2.117]
+PI optimum inside the VI bounds: 864 of 864; max relative gap VI policy vs PI 6.6e-15; instances where PI and VI choose differently in a visited state: 127
+
+== 검증 ==
+PASS kit: check_kit.validate finds no problem (exact)
+PASS end probabilities = 1 - exp(-1/mean) by hand for descum 40 h and 2 h, plating 50 h and 3 h (tol 1e-12)
+PASS state count = (60 + 12 + 1) x 7 x 4 + (4 - 1) x 13 x 7 x 2 = 2590 (exact)
+PASS transition rows sum to 1 and have no negative entry, models A, clock and B (tol 1e-12)
+PASS value iteration stopped inside its tolerance: hi - lo <= 0.0001 x lo, W = 1, 0, 5 (rule)
+PASS value iteration repeated gives the same policy and bounds (exact)
+PASS policy iteration optimum inside the value iteration bounds, W = 1, 0, 5 (tol 1e-12)
+PASS policy iteration and value iteration choose the same action in every visited state, W = 1, 0, 5 (exact)
+PASS reward of the value iteration policy = policy iteration optimum, W = 1, 0, 5 (tol 1e-9)
+PASS HiGHS LP optimum = policy iteration optimum, W = 1, 0, 5 (tol 1e-9)
+PASS HiGHS LP uses the same action as value iteration in every window state it uses, W = 1, 0, 5 (exact)
+PASS stationary distribution of each optimal policy: sums to 1, no negative entry, pi P = pi, W = 1, 0, 5 (tol 1e-9)
+PASS each optimal policy earns at least the reward of every simple rule and of the other optima, in its own W (tol 1e-9)
+PASS Monte Carlo (own step code) inside its 95 % interval around the exact value: plated lots and late lots, three rules
+PASS Monte Carlo: no lot that was in the zone at a late PM start was plated in time, three rules (exact)
+PASS Monte Carlo reproducible: same seed gives the same run (exact)
+PASS paper grid: 864 instances per reading; Figure 6 instance has 9592 states by hand count (exact)
+PASS paper grid: value iteration stopped inside its tolerance in every instance, both readings (rule hi - lo <= 0.0001 x lo)
+PASS paper grid: policy iteration optimum inside the value iteration bounds in every instance, both readings (tol 1e-12)
+PASS paper grid: relative gap between the value iteration policy and the policy iteration optimum, both readings (tol 1e-9)
+PASS paper grid, reading A: policy iteration and value iteration choose the same action in every visited state, 864 instances (exact)

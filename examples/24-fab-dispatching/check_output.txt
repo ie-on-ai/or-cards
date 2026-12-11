@@ -1,0 +1,29 @@
+1. shipped copy: 12 files; identical bytes 10, identical records 12
+2. part_4: one lot, 343 steps: simulator 400.3409 h, hand sum 400.3409 h (of which moves 2415.0 min), difference 0.000000 sec
+   first steps: ('001_Diffusion', 'per_batch', '501.33', 'min', '', 501.33, 2.0)
+   first steps: ('002_Wet_Etch', 'per_piece', '0.852', 'min', '0.639', 16.188000000000002, 2.0)
+   first steps: ('003_Def_Met', 'per_lot', '17.994', 'min', '', 17.993999999999996, 2.0)
+2. part_3: one lot, 583 steps: simulator 679.4486 h, hand sum 679.4486 h (of which moves 4012.5 min), difference 0.000000 sec
+3. reference Little: 57.212 lots/day x 39.578 d = 2264.3 lots; reported WIP 2264.75
+   part_3: reference CT 1222.5 h / x-factor 2.12 = 576.6 h; hand sum of processing, weighted by sampling share, 575.7 h
+   part_4: reference CT 677.6 h / x-factor 2.01 = 337.1 h; hand sum of processing, weighted by sampling share, 337.6 h
+4. replicate, seeds 5-9 (mean +- 95 % half-width):
+   TH lots/day       FIFO 51.97 +- 1.40  CR 56.46 +- 0.82  SPT 49.85 +- 0.58
+      CR - FIFO +4.49 +- 2.07 differs
+      SPT - FIFO -2.11 +- 1.61 differs
+   CT part_3 d       FIFO 53.68 +- 1.27  CR 53.30 +- 0.24  SPT 60.92 +- 3.33
+      CR - FIFO -0.38 +- 1.07 no distinguishable difference
+      SPT - FIFO +7.23 +- 4.09 differs
+   CT part_4 d       FIFO 32.24 +- 0.76  CR 29.91 +- 0.10  SPT 34.04 +- 0.53
+      CR - FIFO -2.33 +- 0.72 differs
+      SPT - FIFO +1.80 +- 0.90 differs
+   WIP lots          FIFO 2454.89 +- 55.12  CR 2380.09 +- 9.68  SPT 2714.58 +- 94.28
+      CR - FIFO -74.80 +- 48.00 differs
+      SPT - FIFO +259.69 +- 123.08 differs
+   WIP rise d80-160  FIFO 418.60 +- 111.98  CR 59.20 +- 65.59  SPT 587.60 +- 46.56
+      CR - FIFO -359.40 +- 165.53 differs
+      SPT - FIFO +169.00 +- 128.41 differs
+   on time %         FIFO 31.00 +- 10.23  CR 59.87 +- 9.86  SPT 9.51 +- 5.53
+      CR - FIFO +28.86 +- 13.16 differs
+      SPT - FIFO -21.50 +- 12.62 differs
+   initial-WIP lots finishing in days 80-160: 0

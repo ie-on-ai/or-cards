@@ -1,0 +1,70 @@
+[
+  {
+    "id": "networkx",
+    "title": "NetworkX"
+  },
+  {
+    "id": "rust",
+    "title": "Rust"
+  },
+  {
+    "id": "discopt",
+    "title": "discopt"
+  },
+  {
+    "id": "highs",
+    "title": "HiGHS"
+  },
+  {
+    "id": "scipy",
+    "title": "SciPy"
+  },
+  {
+    "id": "pulp",
+    "title": "PuLP"
+  },
+  {
+    "id": "scip",
+    "title": "SCIP"
+  },
+  {
+    "id": "or-tools-cp-sat",
+    "title": "OR-Tools CP-SAT"
+  },
+  {
+    "id": "rustworkx",
+    "title": "rustworkx"
+  },
+  {
+    "id": "or-tools",
+    "title": "OR-Tools"
+  },
+  {
+    "id": "or-tools-routing",
+    "title": "OR-Tools routing"
+  },
+  {
+    "id": "numpy",
+    "title": "NumPy"
+  },
+  {
+    "id": "simpy",
+    "title": "SimPy"
+  },
+  {
+    "id": "statsforecast",
+    "title": "statsforecast"
+  },
+  {
+    "id": "scip-pyscipopt",
+    "title": "SCIP (PySCIPOpt)"
+  },
+  {
+    "id": "pyscfabsim",
+    "title": "PySCFabSim"
+  },
+  {
+    "id": "numba",
+    "title": "Numba"
+  }
+]

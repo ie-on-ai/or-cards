@@ -1,0 +1,34 @@
+{
+  "id": "11",
+  "title": "Max-flow / min-cut",
+  "section": "graph",
+  "family": "graph",
+  "class": "flow",
+  "example": "line-segment throughput ceiling; bottleneck link",
+  "tools": [
+    "networkx",
+    "rust"
+  ],
+  "folder": "11-maxflow-line-capacity",
+  "teaches": [
+    "max-flow-min-cut",
+    "bottleneck"
+  ],
+  "checks": [
+    {
+      "check": "(b) minimum_cut value (max-flow min-cut theorem)",
+      "kind": "duality-check",
+      "passed": true
+    },
+    {
+      "check": "(c) hand augmenting paths 0-1-3-4 (8) + 0-2-3-4 (4)",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "Rust card11 ford_fulkerson",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

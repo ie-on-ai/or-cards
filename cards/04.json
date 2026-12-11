@@ -1,0 +1,53 @@
+{
+  "id": "4",
+  "title": "Job-shop / flow-shop scheduling",
+  "section": "lp-mip",
+  "family": "lp-mip",
+  "class": "cp-sat",
+  "example": "orders, machines and due dates; a PM window",
+  "tools": [
+    "or-tools-cp-sat"
+  ],
+  "folder": "04-job-shop",
+  "teaches": [
+    "np-hardness",
+    "optimality-gap"
+  ],
+  "checks": [
+    {
+      "check": "Published value",
+      "kind": "published-reference",
+      "passed": true
+    },
+    {
+      "check": "Independent feasibility check of the ft06 schedule (`check`: job order, no machine overlap)",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "Toy 4x3, no maintenance: CP-SAT / brute force over (4!)^3 = 13 824 order combinations",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "Toy 4x3, machine 1 down [4,7): CP-SAT / brute force",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "Solver bound equals the makespan: ft06 and both toy cases",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "Toy 4x3 schedules feasible including the maintenance window",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "Maintenance delay 15 - 12 = 3 hours",
+      "kind": "hand-calculation",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "26",
+  "title": "Buffer sizing on a back-end line (method of Adan et al. 2018, synthetic line)",
+  "section": "follow-ups",
+  "family": "queueing",
+  "tools": [
+    "simpy",
+    "numba"
+  ],
+  "follows": [
+    "19"
+  ]
+}

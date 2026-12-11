@@ -1,0 +1,51 @@
+{
+  "id": "16",
+  "title": "Shortest paths as DP (Bellman-Ford)",
+  "section": "dp",
+  "family": "dp",
+  "class": "dp-shortest-path",
+  "example": "least-net-cost route with a recovery credit; negative-cycle flag (links back to 8)",
+  "tools": [
+    "networkx",
+    "rustworkx",
+    "rust"
+  ],
+  "folder": "16-dp-shortest-paths",
+  "teaches": [
+    "negative-edge-costs",
+    "negative-cycle",
+    "bellman-recursion"
+  ],
+  "checks": [
+    {
+      "check": "(b) NetworkX bellman_ford S->D",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "(b) rustworkx digraph_bellman_ford_shortest_path_lengths",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "(c) brute force cheapest simple path",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "(d) Dijkstra on the negative credit",
+      "kind": "special-case",
+      "passed": true
+    },
+    {
+      "check": "(e) add A->B=1 (cycle -2): bellman_ford",
+      "kind": "special-case",
+      "passed": true
+    },
+    {
+      "check": "Rust card16 bellman_ford",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+[
+  {
+    "id": "np-hardness",
+    "title": "NP-hardness",
+    "family": "prologue"
+  },
+  {
+    "id": "combinatorial-explosion",
+    "title": "Brute-force blow-up",
+    "family": "prologue"
+  },
+  {
+    "id": "heuristic-vs-exact",
+    "title": "Heuristics versus exact solvers",
+    "family": "prologue"
+  },
+  {
+    "id": "simple-rule-vs-optimum",
+    "title": "Simple rules versus the optimum",
+    "family": "prologue"
+  },
+  {
+    "id": "feasible-region",
+    "title": "Feasible region and its corners",
+    "family": "lp-mip"
+  },
+  {
+    "id": "simplex-method",
+    "title": "Simplex method",
+    "family": "lp-mip"
+  },
+  {
+    "id": "interior-point-method",
+    "title": "Interior-point method",
+    "family": "lp-mip"
+  },
+  {
+    "id": "shadow-price",
+    "title": "Shadow price",
+    "family": "lp-mip"
+  },
+  {
+    "id": "shadow-price-range",
+    "title": "Range over which a shadow price holds",
+    "family": "lp-mip"
+  },
+  {
+    "id": "lp-duality",
+    "title": "LP duality",
+    "family": "lp-mip"
+  },
+  {
+    "id": "binding-constraint",
+    "title": "Binding and slack constraints",
+    "family": "lp-mip"
+  },
+  {
+    "id": "degeneracy",
+    "title": "Degenerate LP solutions",
+    "family": "lp-mip"
+  },
+  {
+    "id": "bottleneck",
+    "title": "Bottleneck resource",
+    "family": "lp-mip"
+  },
+  {
+    "id": "big-m",
+    "title": "Big-M linking constraints",
+    "family": "lp-mip"
+  },
+  {
+    "id": "lp-relaxation",
+    "title": "LP relaxation bound",
+    "family": "lp-mip"
+  },
+  {
+    "id": "optimality-gap",
+    "title": "Bounds that prove optimality (the gap)",
+    "family": "lp-mip"
+  },
+  {
+    "id": "alternative-optima",
+    "title": "Alternative optimal solutions",
+    "family": "lp-mip"
+  },
+  {
+    "id": "setup-vs-holding-cost",
+    "title": "Fixed setup or order cost versus holding cost",
+    "family": "lp-mip"
+  },
+  {
+    "id": "blending-linearity",
+    "title": "Linear blending and bilinear pooling",
+    "family": "lp-mip"
+  },
+  {
+    "id": "local-vs-global-optimum",
+    "title": "Local versus global optimum",
+    "family": "lp-mip"
+  },
+  {
+    "id": "graph-representation",
+    "title": "Graph representation (adjacency list and matrix)",
+    "family": "graph"
+  },
+  {
+    "id": "cycle-detection",
+    "title": "Cycles and circular dependencies in a directed graph",
+    "family": "graph"
+  },
+  {
+    "id": "re-entrant-flow",
+    "title": "Re-entrant flow",
+    "family": "graph"
+  },
+  {
+    "id": "negative-edge-costs",
+    "title": "Negative edge costs (Dijkstra versus Bellman-Ford)",
+    "family": "graph"
+  },
+  {
+    "id": "negative-cycle",
+    "title": "Negative cycle",
+    "family": "graph"
+  },
+  {
+    "id": "max-flow-min-cut",
+    "title": "Max-flow min-cut theorem",
+    "family": "graph"
+  },
+  {
+    "id": "tsp",
+    "title": "Travelling salesman problem",
+    "family": "graph"
+  },
+  {
+    "id": "assignment",
+    "title": "Matching and min-cost assignment",
+    "family": "graph"
+  },
+  {
+    "id": "network-flow-integrality",
+    "title": "Integer solutions of network-flow LPs",
+    "family": "graph"
+  },
+  {
+    "id": "bellman-recursion",
+    "title": "Bellman recursion (dynamic programming, value iteration)",
+    "family": "dp"
+  },
+  {
+    "id": "curse-of-dimensionality",
+    "title": "State-space growth (curse of dimensionality)",
+    "family": "dp"
+  },
+  {
+    "id": "newsvendor-critical-ratio",
+    "title": "Newsvendor critical ratio",
+    "family": "dp"
+  },
+  {
+    "id": "order-up-to-policy",
+    "title": "(s, S) order-up-to policy",
+    "family": "dp"
+  },
+  {
+    "id": "littles-law",
+    "title": "Little's law",
+    "family": "queueing"
+  },
+  {
+    "id": "steady-state",
+    "title": "Steady state and warm-up",
+    "family": "queueing"
+  },
+  {
+    "id": "utilization-and-waiting",
+    "title": "Waiting grows sharply near full utilisation",
+    "family": "queueing"
+  },
+  {
+    "id": "dispatching-rule",
+    "title": "Dispatching rules",
+    "family": "queueing"
+  },
+  {
+    "id": "simulation-noise",
+    "title": "Simulation noise and confidence intervals",
+    "family": "queueing"
+  },
+  {
+    "id": "paired-comparison",
+    "title": "Paired comparison on the same random inputs",
+    "family": "queueing"
+  },
+  {
+    "id": "blocking",
+    "title": "Blocking behind a full buffer",
+    "family": "queueing"
+  },
+  {
+    "id": "q-time",
+    "title": "Queue-time (q-time) limit",
+    "family": "queueing"
+  },
+  {
+    "id": "forecast-baseline",
+    "title": "Beating a seasonal-naive baseline (MASE)",
+    "family": "forecasting"
+  },
+  {
+    "id": "preventive-maintenance",
+    "title": "Preventive maintenance versus run to failure",
+    "family": "stochastic"
+  },
+  {
+    "id": "long-run-average-cost",
+    "title": "Long-run average cost (renewal-reward)",
+    "family": "stochastic"
+  },
+  {
+    "id": "absorbing-state",
+    "title": "Absorbing state and expected time to failure",
+    "family": "stochastic"
+  },
+  {
+    "id": "mdp",
+    "title": "Markov decision process",
+    "family": "stochastic"
+  }
+]

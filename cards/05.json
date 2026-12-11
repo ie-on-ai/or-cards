@@ -1,0 +1,38 @@
+{
+  "id": "5",
+  "title": "Graph representation + BFS/DFS",
+  "section": "graph",
+  "family": "graph",
+  "class": "traversal",
+  "example": "wafer bin-map grid; hop count, region walk",
+  "tools": [
+    "networkx",
+    "rust"
+  ],
+  "folder": "05-bfs-dfs-wafer",
+  "teaches": [
+    "graph-representation"
+  ],
+  "checks": [
+    {
+      "check": "(a) brute force over all simple paths 0->15",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "(b) DFS preorder from die 0",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "(c) adjacency list == adjacency matrix, every die",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "Rust card05 (unit-weight Dijkstra + Dfs)",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+1 generator, seed 7, max |model - hand| per family: {'a': 0.0, 'b': 0.0, 'c': 0.0, 'd': 0.0, 'e': 0.0, 'f': 0.0}
+2 max |forecast() - fit()+predict()| per model: {'SeasonalNaive': 0.0, 'AutoETS': 0.0, 'AutoARIMA': 0.0}
+  (a) AutoETS forms {'ETS(A,A,A)': 45, 'ETS(M,A,A)': 5}; AutoARIMA orders {'(0,0,0)(0,1,1)': 22, '(0,0,0)(1,1,1)': 10, '(1,0,0)(0,1,1)': 4}
+  (b) AutoETS forms {'ETS(A,A,A)': 45, 'ETS(M,A,A)': 5}; AutoARIMA orders {'(0,0,0)(0,1,1)': 18, '(0,0,0)(1,1,1)': 8, '(1,0,0)(0,1,1)': 4}
+  (c) AutoETS forms {'ETS(M,A,M)': 50}; AutoARIMA orders {'(1,0,0)(1,1,0)': 19, '(1,0,0)(0,1,0)': 3, '(0,0,0)(1,1,0)': 3}
+  (d) AutoETS forms {'ETS(M,A,A)': 49, 'ETS(M,N,A)': 1}; AutoARIMA orders {'(0,1,1)(0,1,1)': 13, '(1,1,0)(0,1,1)': 12, '(0,1,1)(1,1,0)': 5}
+  (e) AutoETS forms {'ETS(A,A,A)': 22, 'ETS(M,A,A)': 20, 'ETS(M,A,M)': 8}; AutoARIMA orders {'(0,0,0)(0,1,0)': 20, '(0,0,0)(1,1,0)': 13, '(0,0,0)(0,1,1)': 9}
+  (f) AutoETS forms {'ETS(A,A,N)': 46, 'ETS(M,A,N)': 4}; AutoARIMA orders {'(0,1,1)(0,0,0)': 17, '(1,1,1)(0,0,0)': 7, '(0,1,1)(0,0,1)': 4}
+3 max |model MASE - utilsforecast MASE| over 300 series: {'SeasonalNaive': 4.440892098500626e-16, 'AutoETS': 2.220446049250313e-16, 'AutoARIMA': 3.3306690738754696e-16}
+  hand d-00: history 120 months, scale 25.3129; seasonal naive by hand = last 12 history months: True
+    SeasonalNaive  MAE  36.1607  MASE hand 1.428550  model 1.428550  utilsforecast 1.428550
+    AutoETS        MAE   7.8019  MASE hand 0.308218  model 0.308218  utilsforecast 0.308218
+    AutoARIMA      MAE  17.2736  MASE hand 0.682406  model 0.682406  utilsforecast 0.682406
+4 pure season, no noise: holdout MAE 1.089e-13, in-sample scale 5.395e-14, ratio 2.020 (both are float rounding: MASE is 0/0, undefined)
+  pure season + noise sd 5, seeds 0..49: seasonal naive MASE median 1.085 (expected near 1)
+5 median paired difference, 95 % interval: model.py vs scipy.stats.bootstrap (percentile, 2000); scipy seed 2026 = same draws, seed 1 = other draws
+  (a) AutoETS - AutoARIMA: -0.005 [-0.009, 0.001] vs scipy seed 2026 [-0.009, 0.001], seed 1 [-0.008, 0.001] same verdict
+  (a) SeasonalNaive - AutoETS: 0.787 [0.741, 0.815] vs scipy seed 2026 [0.741, 0.815], seed 1 [0.741, 0.818] same verdict
+  (a) SeasonalNaive - AutoARIMA: 0.780 [0.738, 0.821] vs scipy seed 2026 [0.738, 0.821], seed 1 [0.740, 0.821] same verdict
+  (b) AutoETS - AutoARIMA: -0.032 [-0.042, -0.011] vs scipy seed 2026 [-0.042, -0.011], seed 1 [-0.042, -0.011] same verdict
+  (b) SeasonalNaive - AutoETS: 0.338 [0.258, 0.411] vs scipy seed 2026 [0.258, 0.411], seed 1 [0.259, 0.414] same verdict
+  (b) SeasonalNaive - AutoARIMA: 0.276 [0.219, 0.361] vs scipy seed 2026 [0.219, 0.361], seed 1 [0.220, 0.361] same verdict
+  (c) AutoETS - AutoARIMA: -0.068 [-0.085, -0.045] vs scipy seed 2026 [-0.085, -0.045], seed 1 [-0.086, -0.046] same verdict
+  (c) SeasonalNaive - AutoETS: 0.772 [0.733, 0.798] vs scipy seed 2026 [0.733, 0.798], seed 1 [0.733, 0.803] same verdict
+  (c) SeasonalNaive - AutoARIMA: 0.692 [0.677, 0.745] vs scipy seed 2026 [0.677, 0.745], seed 1 [0.678, 0.751] same verdict
+  (d) AutoETS - AutoARIMA: -0.127 [-0.229, -0.052] vs scipy seed 2026 [-0.229, -0.052], seed 1 [-0.229, -0.046] same verdict
+  (d) SeasonalNaive - AutoETS: 1.151 [1.050, 1.218] vs scipy seed 2026 [1.050, 1.218], seed 1 [1.050, 1.219] same verdict
+  (d) SeasonalNaive - AutoARIMA: 1.018 [0.920, 1.076] vs scipy seed 2026 [0.920, 1.076], seed 1 [0.901, 1.067] same verdict
+  (e) AutoETS - AutoARIMA: -0.016 [-0.035, -0.007] vs scipy seed 2026 [-0.035, -0.007], seed 1 [-0.034, -0.007] same verdict
+  (e) SeasonalNaive - AutoETS: 0.780 [0.732, 0.798] vs scipy seed 2026 [0.732, 0.798], seed 1 [0.732, 0.799] same verdict
+  (e) SeasonalNaive - AutoARIMA: 0.736 [0.715, 0.783] vs scipy seed 2026 [0.715, 0.783], seed 1 [0.715, 0.783] same verdict
+  (f) AutoETS - AutoARIMA: 0.000 [-0.005, 0.003] vs scipy seed 2026 [-0.005, 0.003], seed 1 [-0.005, 0.003] same verdict
+  (f) SeasonalNaive - AutoETS: 0.799 [0.750, 0.833] vs scipy seed 2026 [0.750, 0.833], seed 1 [0.749, 0.833] same verdict
+  (f) SeasonalNaive - AutoARIMA: 0.802 [0.755, 0.834] vs scipy seed 2026 [0.755, 0.834], seed 1 [0.755, 0.835] same verdict
+  verdicts with scipy seed 1 agree on 18 of 18
+6 replicate, seeds 50..99:
+  (a) AutoETS-AutoARIMA -0.005 [-0.009, 0.001] no distinguishable difference
+      SeasonalNaive-AutoETS 0.820 [0.791, 0.852] AutoETS is better than SeasonalNaive
+      SeasonalNaive-AutoARIMA 0.813 [0.784, 0.849] AutoARIMA is better than SeasonalNaive
+  (b) AutoETS-AutoARIMA -0.028 [-0.062, -0.004] AutoETS is better than AutoARIMA
+      SeasonalNaive-AutoETS 0.379 [0.314, 0.437] AutoETS is better than SeasonalNaive
+      SeasonalNaive-AutoARIMA 0.375 [0.268, 0.389] AutoARIMA is better than SeasonalNaive
+  (c) AutoETS-AutoARIMA -0.067 [-0.085, -0.057] AutoETS is better than AutoARIMA
+      SeasonalNaive-AutoETS 0.807 [0.781, 0.831] AutoETS is better than SeasonalNaive
+      SeasonalNaive-AutoARIMA 0.735 [0.696, 0.782] AutoARIMA is better than SeasonalNaive
+  (d) AutoETS-AutoARIMA -0.187 [-0.261, -0.102] AutoETS is better than AutoARIMA
+      SeasonalNaive-AutoETS 1.143 [1.106, 1.177] AutoETS is better than SeasonalNaive
+      SeasonalNaive-AutoARIMA 0.946 [0.887, 1.038] AutoARIMA is better than SeasonalNaive
+  (e) AutoETS-AutoARIMA -0.022 [-0.039, -0.006] AutoETS is better than AutoARIMA
+      SeasonalNaive-AutoETS 0.796 [0.743, 0.844] AutoETS is better than SeasonalNaive
+      SeasonalNaive-AutoARIMA 0.767 [0.733, 0.800] AutoARIMA is better than SeasonalNaive
+  (f) AutoETS-AutoARIMA 0.000 [-0.003, 0.002] no distinguishable difference
+      SeasonalNaive-AutoETS 0.828 [0.793, 0.848] AutoETS is better than SeasonalNaive
+      SeasonalNaive-AutoARIMA 0.836 [0.798, 0.863] AutoARIMA is better than SeasonalNaive

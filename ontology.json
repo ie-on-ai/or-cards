@@ -1,0 +1,447 @@
+{
+  "version": 1,
+  "prefix": "or",
+  "documents": {
+    "include": [
+      "catalog.md"
+    ],
+    "exclude": []
+  },
+  "texts": {
+    "include": [
+      "summaries/",
+      "examples/"
+    ],
+    "exclude": []
+  },
+  "records": [
+    {
+      "kind": "card",
+      "files": "cards/*.json",
+      "id": "id"
+    }
+  ],
+  "lists": [
+    {
+      "name": "sections",
+      "file": "lists/sections.json",
+      "ids": "[].id"
+    },
+    {
+      "name": "families",
+      "file": "lists/families.json",
+      "ids": "[].id"
+    },
+    {
+      "name": "classes",
+      "file": "lists/classes.json",
+      "ids": "[].id"
+    },
+    {
+      "name": "tools",
+      "file": "lists/tools.json",
+      "ids": "[].id"
+    },
+    {
+      "name": "concepts",
+      "file": "lists/concepts.json",
+      "ids": "[].id"
+    },
+    {
+      "name": "check-kinds",
+      "file": "lists/check-kinds.json",
+      "ids": "[].id"
+    },
+    {
+      "name": "cards",
+      "records": "card"
+    }
+  ],
+  "uses": [
+    {
+      "files": "cards/*.json",
+      "field": "section",
+      "list": "sections"
+    },
+    {
+      "files": "cards/*.json",
+      "field": "family",
+      "list": "families"
+    },
+    {
+      "files": "cards/*.json",
+      "field": "class",
+      "list": "classes"
+    },
+    {
+      "files": "cards/*.json",
+      "field": "tools[]",
+      "list": "tools"
+    },
+    {
+      "files": "cards/*.json",
+      "field": "follows[]",
+      "list": "cards"
+    },
+    {
+      "files": "cards/*.json",
+      "field": "teaches[]",
+      "list": "concepts"
+    },
+    {
+      "files": "cards/*.json",
+      "field": "checks[].kind",
+      "list": "check-kinds"
+    },
+    {
+      "files": "lists/concepts.json",
+      "field": "[].family",
+      "list": "families"
+    }
+  ],
+  "counts": [
+    {
+      "name": "cards",
+      "files": "cards/*.json"
+    },
+    {
+      "name": "cards.{}",
+      "files": "cards/*.json",
+      "split": "family",
+      "zeros": "families"
+    },
+    {
+      "name": "checks",
+      "files": "cards/*.json",
+      "of": "checks[]"
+    },
+    {
+      "name": "checks.{}",
+      "files": "cards/*.json",
+      "of": "checks[]",
+      "split": "kind"
+    }
+  ],
+  "tables": [
+    {
+      "name": "prologue",
+      "records": "card",
+      "where": {
+        "field": "section",
+        "equals": "prologue"
+      },
+      "order": "folder",
+      "columns": [
+        {
+          "title": "#",
+          "field": "id"
+        },
+        {
+          "title": "Card",
+          "field": "title"
+        },
+        {
+          "title": "Class",
+          "field": "class",
+          "list": "classes",
+          "show": "title"
+        },
+        {
+          "title": "Shop-floor example",
+          "field": "example"
+        },
+        {
+          "title": "Tools",
+          "field": "tools[]",
+          "list": "tools",
+          "show": "title"
+        },
+        {
+          "title": "Folder",
+          "field": "folder",
+          "code": true
+        }
+      ]
+    },
+    {
+      "name": "lp-mip",
+      "records": "card",
+      "where": {
+        "field": "section",
+        "equals": "lp-mip"
+      },
+      "order": "folder",
+      "columns": [
+        {
+          "title": "#",
+          "field": "id"
+        },
+        {
+          "title": "Card",
+          "field": "title"
+        },
+        {
+          "title": "Class",
+          "field": "class",
+          "list": "classes",
+          "show": "title"
+        },
+        {
+          "title": "Shop-floor example",
+          "field": "example"
+        },
+        {
+          "title": "Tools",
+          "field": "tools[]",
+          "list": "tools",
+          "show": "title"
+        },
+        {
+          "title": "Folder",
+          "field": "folder",
+          "code": true
+        }
+      ]
+    },
+    {
+      "name": "graph",
+      "records": "card",
+      "where": {
+        "field": "section",
+        "equals": "graph"
+      },
+      "order": "folder",
+      "columns": [
+        {
+          "title": "#",
+          "field": "id"
+        },
+        {
+          "title": "Card",
+          "field": "title"
+        },
+        {
+          "title": "Class",
+          "field": "class",
+          "list": "classes",
+          "show": "title"
+        },
+        {
+          "title": "Shop-floor example",
+          "field": "example"
+        },
+        {
+          "title": "Tools",
+          "field": "tools[]",
+          "list": "tools",
+          "show": "title"
+        },
+        {
+          "title": "Folder",
+          "field": "folder",
+          "code": true
+        }
+      ]
+    },
+    {
+      "name": "dp",
+      "records": "card",
+      "where": {
+        "field": "section",
+        "equals": "dp"
+      },
+      "order": "folder",
+      "columns": [
+        {
+          "title": "#",
+          "field": "id"
+        },
+        {
+          "title": "Card",
+          "field": "title"
+        },
+        {
+          "title": "Class",
+          "field": "class",
+          "list": "classes",
+          "show": "title"
+        },
+        {
+          "title": "Shop-floor example",
+          "field": "example"
+        },
+        {
+          "title": "Tools",
+          "field": "tools[]",
+          "list": "tools",
+          "show": "title"
+        },
+        {
+          "title": "Folder",
+          "field": "folder",
+          "code": true
+        }
+      ]
+    },
+    {
+      "name": "queueing",
+      "records": "card",
+      "where": {
+        "field": "section",
+        "equals": "queueing"
+      },
+      "order": "folder",
+      "columns": [
+        {
+          "title": "#",
+          "field": "id"
+        },
+        {
+          "title": "Card",
+          "field": "title"
+        },
+        {
+          "title": "Class",
+          "field": "class",
+          "list": "classes",
+          "show": "title"
+        },
+        {
+          "title": "Shop-floor example",
+          "field": "example"
+        },
+        {
+          "title": "Tools",
+          "field": "tools[]",
+          "list": "tools",
+          "show": "title"
+        },
+        {
+          "title": "Folder",
+          "field": "folder",
+          "code": true
+        }
+      ]
+    },
+    {
+      "name": "forecasting",
+      "records": "card",
+      "where": {
+        "field": "section",
+        "equals": "forecasting"
+      },
+      "order": "folder",
+      "columns": [
+        {
+          "title": "#",
+          "field": "id"
+        },
+        {
+          "title": "Card",
+          "field": "title"
+        },
+        {
+          "title": "Class",
+          "field": "class",
+          "list": "classes",
+          "show": "title"
+        },
+        {
+          "title": "Shop-floor example",
+          "field": "example"
+        },
+        {
+          "title": "Tools",
+          "field": "tools[]",
+          "list": "tools",
+          "show": "title"
+        },
+        {
+          "title": "Folder",
+          "field": "folder",
+          "code": true
+        }
+      ]
+    },
+    {
+      "name": "stochastic",
+      "records": "card",
+      "where": {
+        "field": "section",
+        "equals": "stochastic"
+      },
+      "order": "folder",
+      "columns": [
+        {
+          "title": "#",
+          "field": "id"
+        },
+        {
+          "title": "Card",
+          "field": "title"
+        },
+        {
+          "title": "Class",
+          "field": "class",
+          "list": "classes",
+          "show": "title"
+        },
+        {
+          "title": "Shop-floor example",
+          "field": "example"
+        },
+        {
+          "title": "Tools",
+          "field": "tools[]",
+          "list": "tools",
+          "show": "title"
+        },
+        {
+          "title": "Folder",
+          "field": "folder",
+          "code": true
+        }
+      ]
+    },
+    {
+      "name": "follow-ups",
+      "records": "card",
+      "where": {
+        "field": "section",
+        "equals": "follow-ups"
+      },
+      "order": "folder",
+      "columns": [
+        {
+          "title": "#",
+          "field": "id"
+        },
+        {
+          "title": "Card",
+          "field": "title"
+        },
+        {
+          "title": "Follows",
+          "field": "follows[]"
+        },
+        {
+          "title": "Family",
+          "field": "family",
+          "list": "families",
+          "show": "title"
+        },
+        {
+          "title": "Tools",
+          "field": "tools[]",
+          "list": "tools",
+          "show": "title"
+        },
+        {
+          "title": "Folder",
+          "field": "folder",
+          "code": true
+        }
+      ]
+    }
+  ]
+}

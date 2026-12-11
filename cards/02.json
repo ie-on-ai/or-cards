@@ -1,0 +1,63 @@
+{
+  "id": "2",
+  "title": "Blending / recipe ratios",
+  "section": "lp-mip",
+  "family": "lp-mip",
+  "class": "lp",
+  "example": "bath chemistry / slurry spec at least cost",
+  "tools": [
+    "discopt",
+    "highs",
+    "scipy"
+  ],
+  "folder": "02-blending",
+  "teaches": [
+    "shadow-price",
+    "shadow-price-range",
+    "binding-constraint",
+    "degeneracy",
+    "blending-linearity"
+  ],
+  "checks": [
+    {
+      "check": "HiGHS kg A,B,C / cost",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "Exact vertex enumeration (all tight-constraint triples, cheapest feasible)",
+      "kind": "brute-force-enumeration",
+      "passed": true
+    },
+    {
+      "check": "Shadow price impurity",
+      "kind": "hand-calculation",
+      "passed": true
+    },
+    {
+      "check": "Re-solve impurity limit +0.1 kg: cost change",
+      "kind": "perturbed-resolve",
+      "passed": true
+    },
+    {
+      "check": "Content spec shadow price / re-solve +1 kg spec",
+      "kind": "perturbed-resolve",
+      "passed": true
+    },
+    {
+      "check": "Feasibility of the plan (total, content, impurity, x >= 0)",
+      "kind": "property-check",
+      "passed": true
+    },
+    {
+      "check": "Exported .mps read and solved by HiGHS (highspy): cost, kg, shadow prices",
+      "kind": "second-implementation",
+      "passed": true
+    },
+    {
+      "check": "SciPy linprog on the same data: cost, kg, shadow prices",
+      "kind": "second-implementation",
+      "passed": true
+    }
+  ]
+}
