@@ -74,6 +74,8 @@ on a coordinate plane: $\max\ 40A + 30B$ subject to $2A + B \le 100$, $A + 2B \l
 
 ## More
 
+- Interactive marimo demo (KO/EN, runs in browser WASM via `molab` or locally with `uvx marimo run --sandbox demo.py`):
+  [demo.py](demo.py) · [Open in molab (WASM)](https://molab.marimo.io/github/ie-on-ai/or-cards/blob/main/examples/01-product-mix/demo.py/wasm)
 - Summary (Korean): [../../summaries/01.md](../../summaries/01.md)
 - Notebook: [notebook.ipynb](notebook.ipynb)
 - Followed by [card 22](../22-shadow-price-ranges/) (shadow-price validity ranges)

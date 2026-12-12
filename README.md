@@ -23,7 +23,8 @@ and will follow.
 - `examples/<NN>-<name>/`: one example per card, `00` to `25`. Each folder has `model.py`, `run.sh`,
   `requirements.txt` (exact pins), `output.txt` (the output of a verified run) and `VERIFY.md` (the independent check
   that confirmed the answer). Cards 1-4, 14-15, 17-23 and 25 also have `notebook.py` and `notebook.ipynb`; cards 20 and
-  24 also have `check.py` with its output `check_output.txt`.
+  24 also have `check.py` with its output `check_output.txt`. Cards 1 and 22 also include self-contained interactive
+  marimo WASM demos (`demo.py`), runnable locally with `uvx marimo run --sandbox` or in-browser via `molab .../wasm`.
 - `summaries/<NN>.md`: the summary of each card, with its sources. A card's text uses only figures that appear in its
   summary.
 - `skills/which-or-problem/`: an Agent Skill for choosing, building and checking an OR model with these cards

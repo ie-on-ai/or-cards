@@ -74,6 +74,8 @@ and a hand derivation in exact fractions for a reduced case (prices 73.01 and 24
 
 ## More
 
+- Interactive marimo demo (KO/EN, runs in browser WASM via `molab` or locally with `uvx marimo run --sandbox demo.py`):
+  [demo.py](demo.py) · [Open in molab (WASM)](https://molab.marimo.io/github/ie-on-ai/or-cards/blob/main/examples/22-shadow-price-ranges/demo.py/wasm)
 - Summary (Korean): [../../summaries/22.md](../../summaries/22.md)
 - Notebook: [notebook.ipynb](notebook.ipynb)
 - Kit: [../../kits/bumping-line/](../../kits/bumping-line/)
