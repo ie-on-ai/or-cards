@@ -44,5 +44,7 @@ maximum cardinality (a count), not a minimum-cost assignment. See [VERIFY.md](VE
 
 ## More
 
+- Interactive marimo demo (KO/EN, runs in browser WASM via `molab` or locally with `uvx marimo run --sandbox demo.py`):
+  [demo.py](demo.py) · [Open in molab (WASM)](https://molab.marimo.io/github/ie-on-ai/or-cards/blob/main/examples/12-matching-assignment/demo.py/wasm)
 - Summary (English): [../../summaries/12.md](../../summaries/12.md)
 - Followed by [card 14](../14-network-flow-model/) (assignment with costs, as an LP)

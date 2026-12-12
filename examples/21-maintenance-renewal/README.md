@@ -58,6 +58,8 @@ formulas. Only these two intervals were simulated; the policy is age-based and i
 
 ## More
 
+- Interactive marimo demo (KO/EN, runs in browser WASM via `molab` or locally with `uvx marimo run --sandbox demo.py`):
+  [demo.py](demo.py) · [Open in molab (WASM)](https://molab.marimo.io/github/ie-on-ai/or-cards/blob/main/examples/21-maintenance-renewal/demo.py/wasm)
 - Summary (Korean): [../../summaries/21.md](../../summaries/21.md)
 - Notebook: [notebook.ipynb](notebook.ipynb)
 - Followed by [card 25](../25-plating-maintenance-qtime/) (plating-tool PM timing with a q-time, MDP)

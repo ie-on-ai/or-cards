@@ -59,5 +59,7 @@ assumptions. See [VERIFY.md](VERIFY.md).
 
 ## More
 
+- Interactive marimo demo (KO/EN, runs in browser WASM via `molab` or locally with `uvx marimo run --sandbox demo.py`):
+  [demo.py](demo.py) · [Open in molab (WASM)](https://molab.marimo.io/github/ie-on-ai/or-cards/blob/main/examples/17-inventory/demo.py/wasm)
 - Summary (Korean): [../../summaries/17.md](../../summaries/17.md)
 - Notebook: [notebook.ipynb](notebook.ipynb)

@@ -59,5 +59,7 @@ alternative optimum). Eight weeks is too small to show how the time limit and ga
 
 ## More
 
+- Interactive marimo demo (KO/EN, runs in browser WASM via `molab` or locally with `uvx marimo run --sandbox demo.py`):
+  [demo.py](demo.py) · [Open in molab (WASM)](https://molab.marimo.io/github/ie-on-ai/or-cards/blob/main/examples/03-lot-sizing/demo.py/wasm)
 - Summary (Korean): [../../summaries/03.md](../../summaries/03.md)
 - Notebook: [notebook.ipynb](notebook.ipynb)
