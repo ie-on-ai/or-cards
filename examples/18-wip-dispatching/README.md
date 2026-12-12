@@ -63,6 +63,8 @@ and can starve (not simulated here), which the mean hides; at rho = 0.95 the int
 
 ## More
 
+- Interactive marimo demo (KO/EN, runs in browser WASM via `molab` or locally with `uvx marimo run --sandbox demo.py`):
+  [demo.py](demo.py) · [Open in molab (WASM)](https://molab.marimo.io/github/ie-on-ai/or-cards/blob/main/examples/18-wip-dispatching/demo.py/wasm)
 - Summary (Korean): [../../summaries/18.md](../../summaries/18.md)
 - Notebook: [notebook.ipynb](notebook.ipynb)
 - Followed by [card 24](../24-fab-dispatching/) (dispatching in a whole wafer fab)

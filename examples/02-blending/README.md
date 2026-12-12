@@ -53,6 +53,8 @@ step: VERIFY.md records it from 2.5 kg to 3.0 kg, and at 3.5 kg the plan changes
 
 ## More
 
+- Interactive marimo demo (KO/EN, runs in browser WASM via `molab` or locally with `uvx marimo run --sandbox demo.py`):
+  [demo.py](demo.py) · [Open in molab (WASM)](https://molab.marimo.io/github/ie-on-ai/or-cards/blob/main/examples/02-blending/demo.py/wasm)
 - Summary (Korean): [../../summaries/02.md](../../summaries/02.md)
 - Notebook: [notebook.ipynb](notebook.ipynb)
 - Followed by [card 23](../23-pooling/) (pooling through a shared tank)

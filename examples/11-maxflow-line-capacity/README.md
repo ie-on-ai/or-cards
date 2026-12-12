@@ -50,5 +50,7 @@ valid augmenting-path accounting; NetworkX's flow decomposition differs but also
 
 ## More
 
+- Interactive marimo demo (KO/EN, runs in browser WASM via `molab` or locally with `uvx marimo run --sandbox demo.py`):
+  [demo.py](demo.py) · [Open in molab (WASM)](https://molab.marimo.io/github/ie-on-ai/or-cards/blob/main/examples/11-maxflow-line-capacity/demo.py/wasm)
 - Summary (English): [../../summaries/11.md](../../summaries/11.md)
 - Followed by [card 14](../14-network-flow-model/) (network-flow modelling)
